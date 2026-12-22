@@ -22,10 +22,15 @@ let lanternGlow;                         // warm light from lanterns
 let koiShadow;                           // koi shadow on the floor / dark rim around a body
 let causticNet;                          // the moving net of light on the water
 let koiDepth, koiGlyph, koiR, koiG, koiB; // koi layer (depth -1 = no koi here)
-let titleGlyph, titleAlpha;              // the name (only rebuilt on resize)
+let titleGlyph, titleAlpha;              // the tagline under the name (only rebuilt on resize)
+// the name has its own, finer grid so it reads the same on every screen (see buildTitle)
+let nameCells = [];                      // { x, y, g, a }: one character of the name, centre in px
+let nameMask;                            // 1 where a pond cell sits under the name (cleared for it)
+let nameCW = 0, nameCH = 0, nameFS = 0;  // the name grid's cell size and font size
 let titleBoxes = [];                     // tight boxes around each line of the name: the koi keep out
 
 function resize() {
+  if (!innerWidth || !innerHeight) return; // collapsed to nothing: keep the last good layout until it has a size again
   const DPR = Math.min(2, window.devicePixelRatio || 1);
   W = innerWidth;
   H = innerHeight;

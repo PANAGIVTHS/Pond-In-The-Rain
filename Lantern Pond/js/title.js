@@ -60,51 +60,64 @@ function buildTitle() {
     lines.forEach((l, n) => o.fillText(l, W / 2, lastY - (nl - 1 - n) * lineH));
   }
 
-  // 2. sample each cell at 3×3 points: average coverage and the strongest single sample
+  // 2. the name has its own grid: always CONFIG.nameCols characters across its width, so it keeps the
+  //    same shape on every screen (the characters just get smaller). The pond's grid is unchanged.
+  const drawnW = useImg ? TITLE_IMG.twRatio * size : Math.max(...lines.map(l => o.measureText(l).width));
+  nameCW = drawnW > 0 ? drawnW / (CONFIG.nameCols || 104) : CW; // (no name: nothing gets drawn, keep the grid sane)
+  nameFS = nameCW / (CW / FS);
+  nameCH = nameFS * 1.22;
+  const x0n = Math.max(0, Math.floor((W / 2 - drawnW * 0.6) / nameCW)), x1n = Math.min(Math.ceil(W / nameCW), Math.ceil((W / 2 + drawnW * 0.6) / nameCW));
+  const y0n = Math.max(0, Math.floor((H * 0.29 - size * 1.3) / nameCH)), y1n = Math.min(Math.ceil(H / nameCH), Math.ceil((lastY + size * 0.7) / nameCH));
+  const NC = x1n - x0n + 2, NR = y1n - y0n + 2;
+
+  // 3. sample each name cell at 3×3 points: average coverage and the strongest single sample
   const px = o.getImageData(0, 0, W, H).data;
-  const cover = new Float32Array(N), peak = new Float32Array(N);
-  for (let j = 0; j < ROWS; j++)
-    for (let i = 0; i < COLS; i++) {
+  const cover = new Float32Array(NC * NR), peak = new Float32Array(NC * NR);
+  for (let j = 0; j < NR; j++)
+    for (let i = 0; i < NC; i++) {
       const s = [];
       for (const oy of [0.17, 0.5, 0.83])
         for (const ox of [0.17, 0.5, 0.83]) {
-          const x = Math.min(W - 1, ((i + ox) * CW) | 0), y = Math.min(H - 1, ((j + oy) * CH) | 0);
-          s.push(px[(y * W + x) * 4 + 3] / 255);
+          const x = Math.min(W - 1, ((x0n + i + ox) * nameCW) | 0), y = Math.min(H - 1, ((y0n + j + oy) * nameCH) | 0);
+          s.push(x < 0 || y < 0 ? 0 : px[(y * W + x) * 4 + 3] / 255);
         }
-      const k = j * COLS + i;
+      const k = j * NC + i;
       let sum = 0;
       for (const v of s) sum += v;
       cover[k] = sum / 9;
       peak[k] = Math.max(...s);
     }
 
-  // 3. coverage → characters, with outline direction from the coverage gradient
+  // 4. coverage → characters, with outline direction from the coverage gradient
   const rule = TITLE_STYLES[CONFIG.titleStyle] || TITLE_STYLES.ascii;
-  for (let j = 1; j < ROWS - 1; j++)
-    for (let i = 1; i < COLS - 1; i++) {
-      const k = j * COLS + i, c = cover[k];
+  nameCells = [];
+  nameMask = new Uint8Array(N);
+  for (let j = 1; j < NR - 1; j++)
+    for (let i = 1; i < NC - 1; i++) {
+      const k = j * NC + i, c = cover[k];
       if (peak[k] < 0.05) continue;
-      const gx = (cover[k + 1] - cover[k - 1]) / CW, gy = (cover[k + COLS] - cover[k - COLS]) / CH;
-      const m = Math.hypot(gx * CW, gy * CH);
+      const gx = (cover[k + 1] - cover[k - 1]) / nameCW, gy = (cover[k + NC] - cover[k - NC]) / nameCH;
+      const m = Math.hypot(gx * nameCW, gy * nameCH);
       const e = {
         edge: c < 0.85 && (m > 0.3 || c < 0.45),
-        angleFrom45: Math.abs((Math.atan2(Math.abs(gy) * CH, Math.abs(gx) * CW) * 180) / Math.PI - 45),
+        angleFrom45: Math.abs((Math.atan2(Math.abs(gy) * nameCH, Math.abs(gx) * nameCW) * 180) / Math.PI - 45),
         slash: lineGlyph(Math.atan2(gy, gx) + Math.PI / 2),
       };
       const r = rule(c, e);
       if (!r) continue;
-      titleGlyph[k] = r[0];
-      titleAlpha[k] = r[1];
+      const x = (x0n + i + 0.5) * nameCW, y = (y0n + j + 0.5) * nameCH;
+      nameCells.push({ x, y, g: r[0], a: r[1] });
+      const mk = cellAt(x, y);
+      if (mk >= 0) nameMask[mk] = 1; // the pond's cell under this character is cleared for the name
     }
 
-  // 4. a tight box around each line of the name: the koi keep out so it stays readable
+  // 5. a tight box around each line of the name: the koi keep out so it stays readable
   titleBoxes = lines
     .map((_, n) => {
       const cy = lastY - (nl - 1 - n) * lineH;
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      for (let k = 0; k < N; k++) {
-        if (!titleGlyph[k]) continue;
-        const x = ((k % COLS) + 0.5) * CW, y = (((k / COLS) | 0) + 0.5) * CH;
+      for (const nc of nameCells) {
+        const x = nc.x, y = nc.y;
         if (Math.abs(y - cy) > lineH * 0.62) continue;
         x0 = Math.min(x0, x);
         x1 = Math.max(x1, x);

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lantern Pond</title>
+<title>Panagiotis Tsogkas</title>
+<meta name="description" content="Panagiotis Tsogkas: Electrical and Computer Engineering student at the University of Thessaly, working on GPU and processor architecture.">
+<meta property="og:title" content="Panagiotis Tsogkas">
+<meta property="og:description" content="GPU and processor architecture: a SIMT GPGPU on an FPGA, CUDA, RISC-V, operating systems. A portfolio drawn as a koi pond in the rain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -13,8 +16,8 @@
 <div class="vignette"></div>
 <div id="shade"></div>
 <a id="nav" href="#top">Panagiotis Tsogkas</a>
-<div id="ui"><button id="bStill">◌ still</button><button id="bRain">☂ rain</button><button id="bSound">♪ sound</button></div>
-<div id="hint">click the water · <b>right-click</b> or long-press to feed · <b>lanterns</b> are a map</div>
+<div id="ui"><button id="bRead" title="read without the pond">▤ read</button><button id="bDay" title="day mode">☼ day</button><button id="bFill" title="colour behind the koi">▦ fill</button><button id="bRain">☂ rain</button><button id="bSound">♪ sound</button></div>
+<div id="hint">click the water · <b>right-click</b> or long-press to feed · <b>lanterns</b> are a map · press <b>/</b> to jump</div>
 
 <!-- ============================ PAGE CONTENT: edit me ============================
      Each <section> is a part of the page; its id is what the lanterns and links point to.
@@ -23,7 +26,7 @@
      Images live in img/<project>/; strip their metadata before adding new ones.
      ================================================================================== -->
 <main id="page">
-  <div class="hero" id="top"><div class="scrollcue">scroll<br>↓</div></div>
+  <div class="hero" id="top"><h1 class="plainName">Panagiotis Tsogkas<small>hardware · software</small></h1><div class="scrollcue">scroll<br>↓</div><div class="surfacecue">↑<br>keep scrolling for the main page</div></div>
   <div class="wrap">
 
     <!-- PLACEHOLDER: rewrite the about section in your own voice -->
@@ -35,14 +38,16 @@
           <span class="em">GPU and processor architecture</span>: how a design turns into pipelines, memory systems and timing paths, and how
           software ends up using them. My largest project so far is a SIMT GPGPU written from scratch in SystemVerilog that runs C kernels on an FPGA and draws to HDMI.</p>
         <p>I also enjoy performance work on the software side (CUDA, OpenMP, profiling) and the parts of hardware most people never look at,
-          like timing closure or the radio noise a memory bus makes. (Placeholder text: rewrite it in your own voice.)</p>
+          like timing closure or the radio noise a memory bus makes.</p>
+        <p class="now"><span class="dot"></span>now · building a SIMT GPGPU on an FPGA, from the RTL to the C kernels it runs.</p>
       </div>
     </section>
 
     <section id="projects">
       <div class="shead"><span class="kj">作</span>selected work</div>
+      <div class="filterbar" id="filterBar" hidden><span>showing work with any of</span> <span id="filterTag"></span> <span id="filterNone" hidden>(none of the selected work uses it)</span><button id="filterClear" type="button">× show all</button></div>
       <div class="grid">
-        <article class="glass proj open feature" data-open="project-gpgpu"><div class="hk">算</div><div class="tag">HARDWARE · GPU ARCHITECTURE · RTL</div><h3>GPGPU: a SIMT processor on an FPGA</h3>
+        <article class="glass proj open feature" data-open="project-gpgpu"><!-- add a short clip at img/gpgpu/demo.webp and it shows here and on the project page --><img class="clip" src="img/gpgpu/demo.webp" alt="" loading="lazy" onerror="this.remove()"><div class="hk">算</div><div class="tag">HARDWARE · GPU ARCHITECTURE · RTL</div><h3>GPGPU: a SIMT processor on an FPGA</h3>
           <p>A GPU-style compute core designed from scratch: 32 RISC-V lanes in lockstep behind one shared fetch/decode, a coalescing AXI4 memory
             subsystem to DDR, CSRs, interrupts, fault reporting and performance counters. Runs compiled C kernels on a Zynq-7020 and writes the frames it renders straight to HDMI.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>SIMT</span><span>AXI4</span><span>Verilator</span><span>Vivado</span><span>Python</span></div>
@@ -51,11 +56,11 @@
           <p>Removing selected forwarding paths from an open-source RISC-V core to win FPGA timing: 66.8 → 73.2 MHz, about 9% faster on most benchmarks, checked against its cost in stall cycles.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>Vivado</span><span>timing closure</span></div>
           <a class="lnk" href="#project-cv32e40p">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-nbody"><div class="hk">速</div><div class="tag">GPU COMPUTING · CUDA</div><h3>CUDA N-body: 2910× faster</h3>
+        <article class="glass proj open" data-open="project-nbody"><img class="clip" src="img/hpc/nbody.webp" alt="" loading="lazy"><div class="hk">速</div><div class="tag">GPU COMPUTING · CUDA</div><h3>CUDA N-body: 2910× faster</h3>
           <p>A galaxy N-body simulator taken from one CPU core to four Tesla K80 GPUs, one measured optimisation at a time: SoA, shared-memory tiling, intrinsics, launch bounds and divergence removal.</p>
           <div class="chips"><span>CUDA</span><span>OpenMP</span><span>multi-GPU</span><span>profiling</span></div>
           <a class="lnk" href="#project-nbody">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE415-High-Performance-Computing" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-airgap"><div class="hk">漏</div><div class="tag">HARDWARE SECURITY · SIDE CHANNELS</div><h3>Leaking data through DDR emissions</h3>
+        <article class="glass proj open" data-open="project-airgap"><img class="clip" src="img/airgap/demo.webp" alt="" loading="lazy"><div class="hk">漏</div><div class="tag">HARDWARE SECURITY · SIDE CHANNELS</div><h3>Leaking data through DDR emissions</h3>
           <p>An air-gap covert channel: a user-space program modulates DDR bus activity and an SDR two metres away decodes an AES key from the radio noise.</p>
           <div class="chips"><span>C</span><span>SDR</span><span>GNU Radio</span><span>DDR</span><span>EM side channels</span></div>
           <a class="lnk" href="#project-airgap">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a></article>
@@ -88,6 +93,8 @@
           <div><b>720p</b><span>HDMI output from DDR framebuffers</span></div>
           <div><b>45</b><span>directed RTL tests + random programs</span></div>
         </div>
+
+        <figure class="clipfig"><img src="img/gpgpu/demo.webp" alt="The GPGPU drawing to an HDMI monitor" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Running on the board, drawing straight to HDMI.</figcaption></figure>
 
         <h3>The system</h3>
         <p>The GPU is a custom AXI IP in the FPGA fabric. The ARM processor sees it as a block of control registers on an AXI4-Lite port: it writes the kernel into
@@ -222,15 +229,6 @@
           the video pipeline, measured supply voltages with the XADC, estimated power and swept the GPU clock. The cause was the GPU's switching disturbing the global clock
           network that fed the HDMI serializers. Moving their clock onto regional clock buffers next to the HDMI pins fixed it, with no RTL change.</p>
 
-        <h3>My part</h3>
-        <div class="mine">
-          <p>I built the first core: the original three- and five-stage pipelines, the hazard unit and forwarding, the split into a streaming multiprocessor and
-            per-lane streaming processors, scaling to any number of lanes, and the pipelined multiplier. I also wrote the first test infrastructure (the assembler, the
-            golden-state generator and the random tester), did the SystemVerilog migration of the core, and designed the experimental warp scheduler, scoreboard and warp
-            masks, each with its own testbench, as groundwork for running several warps.</p>
-          <p class="note">(Summarised from the commit history; check it and edit it to your own words.)</p>
-        </div>
-
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -240,7 +238,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -289,9 +287,6 @@
           matrix multiplication (10.4%) lost 0.4%.</p>
         <figure class="light"><img src="img/cv32e40p/benchmark-time.png" alt="Benchmark execution time per variant" loading="lazy"><figcaption>Region-of-interest execution time per benchmark and variant.</figcaption></figure>
 
-        <h3>My part</h3>
-        <div class="mine"><p class="note">Placeholder: describe what you did in this project (for example the RTL change, the benchmark flow or the analysis).</p></div>
-
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -301,7 +296,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design/blob/main/docs/reports/ece494-cv32e40p-forwarding-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design/blob/main/docs/reports/ece494-cv32e40p-forwarding-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-nbody">next: CUDA N-body →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -354,9 +349,6 @@
           <li><b>CUDA CLAHE:</b> privatised histograms, an inclusive parallel scan, coalesced access, streams and events; 1.9× over our first GPU version and about 24× over the CPU</li>
         </ul>
 
-        <h3>My part</h3>
-        <div class="mine"><p class="note">Placeholder: describe what you did in these labs.</p></div>
-
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -366,7 +358,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE415-High-Performance-Computing" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE415-High-Performance-Computing/blob/main/docs/reports/lab-5-nbody-simulation-report.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE415-High-Performance-Computing" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE415-High-Performance-Computing/blob/main/docs/reports/lab-5-nbody-simulation-report.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#project-airgap">next: air-gap →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -402,9 +394,6 @@
         <p>We logged runs at 25, 50 and 100 cm across bitrates from 2 to 128 bit/s, with bit-error counts for each, including perfect transfers of the AES key.
           The longest successful transfer was at 2 metres, at 128 bit/s.</p>
 
-        <h3>My part</h3>
-        <div class="mine"><p class="note">Placeholder: describe what you did (for example the transmitter, the receiver flowgraph or the measurements).</p></div>
-
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -414,7 +403,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-fpga-hls">next: Smith-Waterman →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -453,9 +442,6 @@
         <h3>Also in the course</h3>
         <figure><img src="img/fpga-hls/lab-map.svg" alt="ECE340 labs: floating-point adder, Zynq ARM and custom AXI IP, HLS/OpenCL accelerator" loading="lazy"></figure>
 
-        <h3>My part</h3>
-        <div class="mine"><p class="note">Placeholder: describe what you did.</p></div>
-
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -463,7 +449,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems/blob/main/docs/reports/lab-3-local-sequence-alignment-fpga-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems/blob/main/docs/reports/lab-3-local-sequence-alignment-fpga-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-pond">next: this pond →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -525,7 +511,7 @@
           pre-rendered once and sampled into a classic ASCII density ramp, so it looks the same on every device.</p>
 
         <div class="chips" style="margin-top:22px"><span>procedural animation</span><span>simulation</span><span>generative art</span><span>sound synthesis</span></div>
-        <a class="lnk" href="#">code →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/Pond-In-The-Rain" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -566,7 +552,7 @@
         </ul>
         <figure class="light"><img src="img/ece333/vga-dataflow.png" alt="Dataflow of the VGA controller: pixel clock, horizontal and vertical counters, sync handlers, address generator, pixel unit and BRAM" loading="lazy"><figcaption>Dataflow of the VGA controller, from the original design notes.</figcaption></figure>
         <div class="collab"><div class="tag">COLLABORATORS</div><p class="note">None: solo work.</p></div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece219">next: ECE219 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -593,7 +579,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE219-Computer-Organization" target="_blank" rel="noopener">code →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE219-Computer-Organization" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece433">next: ECE433 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -625,7 +611,7 @@
               <a href="https://github.com/AnastasisK126" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics" target="_blank" rel="noopener">code →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece318">next: ECE318 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -654,7 +640,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece321">next: ECE321 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -684,7 +670,50 @@
               <a href="https://github.com/Tvangos" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece333">next: ECE333 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE: edit the entries below, newest first. class="now" marks something current. ============ -->
+    <section id="experience">
+      <div class="shead"><span class="kj">歴</span>experience</div>
+      <div class="glass board">
+        <ol class="timeline">
+          <li class="now">
+            <div class="when">now</div>
+            <div class="what">
+              <b>Teaching assistant</b>
+              <span class="where">Electrical and Computer Engineering · University of Thessaly</span>
+              <p>Running labs, answering questions and grading in <span class="ph">(say which, and what you do in them)</span>.</p>
+              <div class="chips"><span class="ph">course</span><span class="ph">course</span><span class="ph">course</span></div>
+            </div>
+          </li>
+          <li class="now">
+            <div class="when">2026</div>
+            <div class="what">
+              <b>GPGPU on an FPGA</b>
+              <span class="where">team of 3 · ECE338 Parallel Computer Architecture</span>
+              <p>A SIMT GPU core from an empty repository: 32 RISC-V lanes in lockstep, a coalescing AXI4 memory path to DDR, and C kernels drawing to HDMI.</p>
+              <a class="lnk" href="#project-gpgpu">read more →</a>
+            </div>
+          </li>
+          <li>
+            <div class="when"><span class="ph">year</span></div>
+            <div class="what">
+              <b>Teaching assistant</b>
+              <span class="where"><span class="ph">course · term</span></span>
+              <p><span class="ph">(an earlier course you assisted in)</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="when"><span class="ph">year</span> – now</div>
+            <div class="what">
+              <b>Electrical and Computer Engineering</b>
+              <span class="where">University of Thessaly</span>
+              <p>Computer architecture, parallel and high-performance computing, embedded systems, operating systems.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -718,6 +747,14 @@
 </main>
 
 
+<div id="palette" hidden>
+  <div class="pal-box" role="dialog" aria-label="Jump to">
+    <input id="palIn" placeholder="jump to a project, course or section…" autocomplete="off" spellcheck="false">
+    <ol id="palList"></ol>
+    <div class="pal-help"><b>↑↓</b> choose · <b>enter</b> go · <b>esc</b> close · on a project page: <b>← →</b> previous / next, <b>esc</b> back</div>
+  </div>
+</div>
+
 <div id="intro">
   <div class="k">雨の池</div>
   <div class="s">a pond in the rain</div>
@@ -741,5 +778,6 @@
 <script src="js/leaves.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>
