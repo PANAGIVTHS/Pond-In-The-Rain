@@ -179,19 +179,23 @@ function stampKoi(f) {
         gg = pc[1] * k + spec;
         b = pc[2] * k + spec;
         g = KOI_RAMP[Math.min(KOI_RAMP.length - 1, (shade * KOI_RAMP.length) | 0)];
+        // fill the cell with the body colour too (like the leaves), softer toward the edges and the tail
+        const onEye = tt < 0.12 && eyes.some(e => Math.hypot(px - e.x, (py - e.y) * 0.8) < CW * 0.8);
+        const fillA = 0.2 * (1 - q * q) * (1 - Math.pow(tt, 1.4) * 0.92) * depthFade;
+        const fk = k * (onEye ? 0.38 : 0.72); // the eye cells are a darker shade of the body, not black
+        if (koiFillOn && fillA > 0.02) cellTints.push(i, j, pc[0] * fk, pc[1] * fk, pc[2] * fk, fillA);
         if (causticNet[idx] > 0.62 && lam > 0.55) {
           g = "*"; // light glinting off its back
           r += 40;
           gg += 40;
           b += 40;
         }
-        for (const e of eyes) {
-          if (Math.hypot(px - e.x, (py - e.y) * 0.8) < CW * 0.8 && tt < 0.12) {
-            g = "•";
-            r = 18;
-            gg = 16;
-            b = 18;
-          }
+        if (onEye) {
+          // a darker shade of the body around it, so the eye sits in the fish instead of punching a black hole
+          g = "•";
+          r = pc[0] * k * 0.42;
+          gg = pc[1] * k * 0.42;
+          b = pc[2] * k * 0.42;
         }
         if (j + shadowDY < ROWS && i + shadowDX < COLS) {
           const s2 = (j + shadowDY) * COLS + i + shadowDX; // shadow on the floor
@@ -229,9 +233,9 @@ function stampKoi(f) {
       if (g) {
         koiGlyph[idx] = g;
         koiDepth[idx] = f.depth;
-        koiR[idx] = lerp(10, r, depthFade);
-        koiG[idx] = lerp(28, gg, depthFade);
-        koiB[idx] = lerp(36, b, depthFade);
+        koiR[idx] = lerp(PAL.koiFade[0], r, depthFade);
+        koiG[idx] = lerp(PAL.koiFade[1], gg, depthFade);
+        koiB[idx] = lerp(PAL.koiFade[2], b, depthFade);
       }
     }
   }
@@ -239,7 +243,7 @@ function stampKoi(f) {
 
 /** every cell becomes koi or water, with ripples, light, the section's mood and lightning */
 function composite(aspect, scrollRows) {
-  const fl = flash * flash, warm = mood.warm, moon = mood.moon;
+  const fl = flash * flash, warm = mood.warm, moon = mood.moon, P = PAL;
   for (let j = 0; j < ROWS; j++) {
     const y = (j + scrollRows) * aspect;
     for (let i = 0; i < COLS; i++) {
@@ -254,31 +258,31 @@ function composite(aspect, scrollRows) {
         b = koiB[k] + gw * 25 + nt * 22;
         if (rp > 0.35) {
           ch = rippleGlyph[k];
-          r += rp * 90;
-          g += rp * 110;
-          b += rp * 120;
+          r += rp * P.koiRipple[0];
+          g += rp * P.koiRipple[1];
+          b += rp * P.koiRipple[2];
         }
       } else {
         const L = nt * 0.9 * (1 - sh * 0.8) + gw * 0.35;
-        r = 5 + dn * 6 + L * (45 + warm * 70 + moon * 30) + gw * 120 + warm * 6;
-        g = 16 + dn * 12 + L * (120 - warm * 20 + moon * 30) + gw * 72 + warm * 2;
-        b = 24 + dn * 14 + L * (130 - warm * 50 + moon * 70) + gw * 30 + moon * 10;
+        r = P.base[0] + dn * P.dn[0] + L * (P.light[0] + warm * P.warmLight[0] + moon * P.moonLight[0]) + gw * P.glow[0] + warm * P.warmTint[0] + moon * P.moonTint[0];
+        g = P.base[1] + dn * P.dn[1] + L * (P.light[1] + warm * P.warmLight[1] + moon * P.moonLight[1]) + gw * P.glow[1] + warm * P.warmTint[1] + moon * P.moonTint[1];
+        b = P.base[2] + dn * P.dn[2] + L * (P.light[2] + warm * P.warmLight[2] + moon * P.moonLight[2]) + gw * P.glow[2] + warm * P.warmTint[2] + moon * P.moonTint[2];
         if (sh > 0) {
-          r *= 1 - sh * 0.55;
-          g *= 1 - sh * 0.55;
-          b *= 1 - sh * 0.55;
+          r *= 1 - sh * P.shadow;
+          g *= 1 - sh * P.shadow;
+          b *= 1 - sh * P.shadow;
         }
         if (rp > 0.22) {
           ch = rippleGlyph[k];
-          r += rp * 120;
-          g += rp * 150;
-          b += rp * 160;
+          r += rp * P.ripple[0];
+          g += rp * P.ripple[1];
+          b += rp * P.ripple[2];
         } else ch = L > 0.62 ? "~" : L > 0.4 ? "-" : L > 0.2 ? "·" : dn > 0.8 && hash2(i, j) > 0.93 ? "." : " ";
       }
       if (fl > 0.001) {
-        r += fl * 110;
-        g += fl * 125;
-        b += fl * 140;
+        r += fl * P.flash[0];
+        g += fl * P.flash[1];
+        b += fl * P.flash[2];
         if (ch === " " && fl > 0.25) ch = ".";
       }
       cellGlyph[k] = ch;
@@ -318,15 +322,34 @@ function drawPads() {
   }
 }
 
-/** the name, tinted by koi passing beneath; fades out as you scroll */
+/** the name, tinted by koi passing beneath; fades out as you scroll.
+    The name's characters live on their own grid (painted in paint()); here the pond cells under them are
+    cleared ("" = reserved for the name, so later layers like rain skip them) and each character's colour is set. */
+let nameFade = 0;
 function drawTitle() {
   const fade = clamp(1 - scrollY / (H * 0.55), 0, 1);
+  nameFade = fade;
   if (fade <= 0.01) return;
+  if (fade > 0.4) for (let k = 0; k < N; k++) if (nameMask[k]) cellGlyph[k] = "";
+  for (const nc of nameCells) {
+    const k = cellAt(nc.x, nc.y);
+    let [r, g, b] = PAL.name;
+    if (k >= 0 && koiDepth[k] >= 0) {
+      r = lerp(r, koiR[k] * 1.25, 0.6);
+      g = lerp(g, koiG[k] * 1.25, 0.6);
+      b = lerp(b, koiB[k] * 1.25, 0.6);
+    }
+    const glow = k >= 0 ? lanternGlow[k] : 0;
+    nc.r = r + glow * 60;
+    nc.gg = g + glow * 40;
+    nc.b = b;
+    nc.k = k;
+  }
   for (let k = 0; k < N; k++) {
     const c = titleGlyph[k];
     if (!c) continue;
     const a = titleAlpha[k] * fade;
-    let r = 212, g = 218, b = 206;
+    let [r, g, b] = PAL.name;
     if (koiDepth[k] >= 0) {
       r = lerp(r, koiR[k] * 1.25, 0.6);
       g = lerp(g, koiG[k] * 1.25, 0.6);
@@ -346,9 +369,9 @@ function drawSurfaceBits() {
     if (k < 0) continue;
     if (cellGlyph[k] === " " || cellGlyph[k] === "·") {
       cellGlyph[k] = Math.random() < 0.5 ? "'" : ",";
-      cellR[k] += 40;
-      cellG[k] += 58;
-      cellB[k] += 66;
+      cellR[k] += PAL.rain[0];
+      cellG[k] += PAL.rain[1];
+      cellB[k] += PAL.rain[2];
     }
   }
   for (const p of pellets) {
@@ -385,9 +408,9 @@ function drawLanterns() {
         if (i < 0 || i >= COLS || j < 0 || j >= ROWS) continue;
         const k = j * COLS + i;
         cellGlyph[k] = box[rr][cc];
-        cellR[k] = (232 + hv * 20) * flicker;
-        cellG[k] = (186 + hv * 30) * flicker;
-        cellB[k] = (128 + hv * 40) * flicker;
+        cellR[k] = (PAL.lantern[0] + hv * 20) * flicker;
+        cellG[k] = (PAL.lantern[1] + hv * 30) * flicker;
+        cellB[k] = (PAL.lantern[2] + hv * 40) * flicker;
       }
     glows.push([(cx - 2) * CW, (cy - 1) * CH + CH * 0.5, 5 * CW, CH * 2, (0.22 + 0.12 * hv) * flicker * Math.min(1.6, L.intensity)]);
     kanji.push([(cx + 0.5) * CW, (cy + 0.5) * CH, L.info.kanji, flicker, hv]);
@@ -403,9 +426,9 @@ function drawLanterns() {
           if (i < 0 || i >= COLS) continue;
           const k = j * COLS + i, a = (1 - n / 6) * 0.55 * flicker;
           cellGlyph[k] = n % 2 ? "~" : "≈";
-          cellR[k] = lerp(cellR[k], 230, a);
-          cellG[k] = lerp(cellG[k], 150, a);
-          cellB[k] = lerp(cellB[k], 70, a);
+          cellR[k] = lerp(cellR[k], PAL.reflection[0], a);
+          cellG[k] = lerp(cellG[k], PAL.reflection[1], a);
+          cellB[k] = lerp(cellB[k], PAL.reflection[2], a);
         }
       }
 
@@ -418,9 +441,9 @@ function drawLanterns() {
           if (i < 0 || i >= COLS || s[n] === " ") continue;
           const k = row * COLS + i;
           cellGlyph[k] = s[n];
-          cellR[k] = lerp(cellR[k], 250, a);
-          cellG[k] = lerp(cellG[k], 226, a);
-          cellB[k] = lerp(cellB[k], 190, a);
+          cellR[k] = lerp(cellR[k], PAL.label[0], a);
+          cellG[k] = lerp(cellG[k], PAL.label[1], a);
+          cellB[k] = lerp(cellB[k], PAL.label[2], a);
         }
     }
   }
@@ -429,7 +452,7 @@ function drawLanterns() {
 
 /** puts it all on the canvas: background, lantern glows, leaf tints, the characters, then the kanji */
 function paint({ glows, kanji }) {
-  ctx.fillStyle = "#040c11";
+  ctx.fillStyle = `rgb(${PAL.bg[0]},${PAL.bg[1]},${PAL.bg[2]})`;
   ctx.fillRect(0, 0, W, H);
   if (flash > 0.02) {
     ctx.fillStyle = `rgba(150,170,190,${flash * 0.12})`;
@@ -467,10 +490,26 @@ function paint({ glows, kanji }) {
     }
   }
 
+  // the name, on its own grid, where nothing else has claimed the pond cell under it since drawTitle
+  if (nameFade > 0.01 && nameCells.length) {
+    ctx.font = `${nameFS.toFixed(2)}px ${FONT}`;
+    lastStyle = null;
+    for (const nc of nameCells) {
+      if (nc.k >= 0 && cellGlyph[nc.k] !== "" && nameFade > 0.4) continue;
+      const a = nc.a * nameFade;
+      const s = rgb(lerp(PAL.bg[0], nc.r, a), lerp(PAL.bg[1], nc.gg, a), lerp(PAL.bg[2], nc.b, a));
+      if (s !== lastStyle) {
+        ctx.fillStyle = s;
+        lastStyle = s;
+      }
+      ctx.fillText(nc.g, nc.x - nameCW / 2, nc.y);
+    }
+  }
+
   ctx.textAlign = "center";
   ctx.font = `600 ${Math.round(FS * 1.15)}px "Noto Serif JP",serif`;
   for (const [x, y, kj, flicker, hv] of kanji) {
-    ctx.fillStyle = `rgba(255,${(232 + hv * 20) | 0},${(196 + hv * 40) | 0},${0.85 * flicker + 0.15})`;
+    ctx.fillStyle = `rgba(${PAL.kanji[0]},${(PAL.kanji[1] + hv * 20) | 0},${(PAL.kanji[2] + hv * 40) | 0},${0.85 * flicker + 0.15})`;
     ctx.shadowColor = "rgba(255,160,70,.9)";
     ctx.shadowBlur = 10 + hv * 8;
     ctx.fillText(kj, x, y + 1);
