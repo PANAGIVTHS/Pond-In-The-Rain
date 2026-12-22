@@ -39,7 +39,7 @@ document.addEventListener("click", e => {
     applyFilter();
     return;
   }
-  const chip = e.target.closest(".chips span");
+  const chip = e.target.closest(".chips:not(.static) span");
   if (!chip) return;
   e.preventDefault();
   e.stopPropagation(); // don't also open the card

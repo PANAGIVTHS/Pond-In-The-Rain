@@ -1068,3 +1068,6 @@ body.day .ftag { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); backgroun
   #ui { left: 12px; right: 12px; justify-content: flex-end; gap: 5px; }
   #ui button { padding: 6px; }
 }
+
+/* course names in the experience list look like tags but don't filter anything */
+.chips.static span { cursor: default; }

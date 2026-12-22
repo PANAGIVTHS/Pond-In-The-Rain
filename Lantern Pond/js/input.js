@@ -79,7 +79,7 @@ glassEls.forEach(el => {
 });
 
 // ---- contact form: keystrokes are raindrops, sending releases a lantern
-// (demo: it isn't connected to anything; hook it up to a form service to receive messages)
+// and opens the visitor's mail app with the message written, addressed to the email in the contact section
 const formName = $("fName"), formMsg = $("fMsg"), formNote = $("fNote");
 [formName, formMsg].forEach(inp =>
   inp.addEventListener("input", () => {
@@ -98,9 +98,11 @@ $("form").addEventListener("submit", e => {
   releaseLantern(x, r.top);
   addRipple(x, r.top, 120 * SC, 1.1, 60);
   bell();
-  formNote.textContent = "✦ lantern released. (demo: this form is not connected yet, so nothing was sent; hook it up to a form service)";
-  formMsg.value = "";
-  formName.value = "";
+  const mail = document.querySelector('#contact a[href^="mailto:"]').href, name = formName.value.trim();
+  const subject = name ? `A lantern from ${name}` : "A lantern from your pond";
+  location.href = `${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formMsg.value.trim() + (name ? `\n\n${name}` : ""))}`;
+  // the message stays in the box, in case no mail app opens
+  formNote.textContent = `✦ lantern released. Your mail app should open with the message; press send there. If it doesn't, write to ${mail.slice(7)}.`;
 });
 
 // ---- the water itself
