@@ -26,6 +26,7 @@ let titleGlyph, titleAlpha;              // the tagline under the name (only reb
 // the name has its own, finer grid so it reads the same on every screen (see buildTitle)
 let nameCells = [];                      // { x, y, g, a }: one character of the name, centre in px
 let nameMask;                            // 1 where a pond cell sits under the name (cleared for it)
+let nameGrid = { cols: 0, rows: 0, x: 0, y: 0 }; // its size and top left corner
 let nameCW = 0, nameCH = 0, nameFS = 0;  // the name grid's cell size and font size
 let titleBoxes = [];                     // tight boxes around each line of the name: the koi keep out
 

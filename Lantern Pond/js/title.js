@@ -91,6 +91,7 @@ function buildTitle() {
   // 4. coverage → characters, with outline direction from the coverage gradient
   const rule = TITLE_STYLES[CONFIG.titleStyle] || TITLE_STYLES.ascii;
   nameCells = [];
+  nameGrid = { cols: NC, rows: NR, x: x0n * nameCW, y: y0n * nameCH };
   nameMask = new Uint8Array(N);
   for (let j = 1; j < NR - 1; j++)
     for (let i = 1; i < NC - 1; i++) {
@@ -106,7 +107,7 @@ function buildTitle() {
       const r = rule(c, e);
       if (!r) continue;
       const x = (x0n + i + 0.5) * nameCW, y = (y0n + j + 0.5) * nameCH;
-      nameCells.push({ x, y, g: r[0], a: r[1] });
+      nameCells.push({ x, y, col: i, row: j, g: r[0], a: r[1] });
       const mk = cellAt(x, y);
       if (mk >= 0) nameMask[mk] = 1; // the pond's cell under this character is cleared for the name
     }

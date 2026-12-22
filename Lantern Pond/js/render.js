@@ -550,9 +550,10 @@ function paint({ glows, kanji }) {
   gatherCells(scale);
   paintFrost({ glows, kanji });
   if (gl) {
-    paintWater(scale);
-    ctx.clearRect(0, 0, W, H);
-  } else paintCells();
+    paintOnCard({ glows, kanji }, scale);
+    return;
+  }
+  paintCells();
   for (const [x, y, w, h, a] of glows) {
     ctx.fillStyle = `rgba(255,150,60,${a})`;
     ctx.fillRect(x, y, w, h);
@@ -571,11 +572,6 @@ function paint({ glows, kanji }) {
     ctx.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
     ctx.fillText(cellGlyph[k], (k % COLS) * CW, (((k / COLS) | 0) + 0.5) * CH);
   }
-  if (gl)
-    for (const k of wideCells) {
-      ctx.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
-      ctx.fillText(cellGlyph[k], (k % COLS) * CW, (((k / COLS) | 0) + 0.5) * CH);
-    }
   let lastStyle = null; // only change fillStyle when the colour changes
 
   // the name, on its own grid, where nothing else has claimed the pond cell under it since drawTitle
@@ -594,13 +590,17 @@ function paint({ glows, kanji }) {
     }
   }
 
-  ctx.textAlign = "center";
-  ctx.font = `600 ${Math.round(FS * 1.15)}px "Noto Serif JP",serif`;
-  for (const [x, y, kj, flicker, hv] of kanji) {
-    ctx.fillStyle = `rgba(${PAL.kanji[0]},${(PAL.kanji[1] + hv * 20) | 0},${(PAL.kanji[2] + hv * 40) | 0},${0.85 * flicker + 0.15})`;
-    ctx.shadowColor = "rgba(255,160,70,.9)";
-    ctx.shadowBlur = 10 + hv * 8;
-    ctx.fillText(kj, x, y + 1);
-  }
-  ctx.shadowBlur = 0;
+  for (const k of kanji) drawKanji(ctx, k);
+}
+
+/** a lantern's character with its halo */
+function drawKanji(c, [x, y, kj, flicker, hv]) {
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.font = `600 ${Math.round(FS * 1.15)}px "Noto Serif JP",serif`;
+  c.fillStyle = `rgba(${PAL.kanji[0]},${(PAL.kanji[1] + hv * 20) | 0},${(PAL.kanji[2] + hv * 40) | 0},${0.85 * flicker + 0.15})`;
+  c.shadowColor = "rgba(255,160,70,.9)";
+  c.shadowBlur = 10 + hv * 8;
+  c.fillText(kj, x, y + 1);
+  c.shadowBlur = 0;
 }
