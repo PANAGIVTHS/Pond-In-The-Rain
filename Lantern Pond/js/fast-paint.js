@@ -167,14 +167,34 @@ function startCard() {
   g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   card = { grid, stamp, unit, sizes: {} };
   canvas.before(waterCanvas); // under the 2D canvas, which then stays empty and only takes the pointer
-  waterCanvas.addEventListener("webglcontextlost", () => {
-    gl = null; // the driver took it away: carry on with the 2D canvas
-    waterCanvas.remove();
-    atlasStale = true;
-  });
+  waterCanvas.addEventListener("webglcontextlost", () => leaveCard("the graphics card was taken away"));
   gl = g;
 }
-startCard();
+
+/** whatever goes wrong with the card, the pond carries on with the 2D canvas */
+function leaveCard(why) {
+  if (!gl) return;
+  gl = null;
+  waterCanvas.remove();
+  resize(); // sizes and sheets are set up a little differently without the card
+  console.warn("pond: drawing without the graphics card (" + why + ")");
+}
+
+/** did the first frames really arrive? the water is never pure black, so black means the card didn't draw */
+let cardChecks = 3;
+function checkCard() {
+  if (!cardChecks) return;
+  cardChecks--;
+  const p = new Uint8Array(4), error = gl.getError();
+  gl.readPixels((canvas.width / 2) | 0, (canvas.height / 2) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p);
+  if (error || p[0] + p[1] + p[2] === 0) throw new Error(error ? "error " + error : "it drew nothing");
+}
+
+try {
+  startCard();
+} catch (e) {
+  gl = null;
+}
 
 /** sends pixels (4 bytes each) to a texture; the texture is only made anew when its size changes */
 function sendPixels(name, w, h, pixels) {
@@ -270,6 +290,7 @@ function paintOnCard({ glows, kanji }, scale) {
   if (flowerCells.length) stampFlowers(scale);
   if (kanji.length) stampKanji(kanji, scale);
   gl.disable(gl.BLEND);
+  checkCard();
 }
 
 /** the name: its own finer grid, only the part of the screen it covers */

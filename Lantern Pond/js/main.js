@@ -38,7 +38,12 @@ function frame(now) {
   t += dt;
   pageLink(realDt); // the page keeps responding even while the pond is still
   update(dt);
-  render();
+  try {
+    render();
+  } catch (e) {
+    if (!gl) throw e;
+    leaveCard(e.message); // the next frame is drawn without it
+  }
   requestAnimationFrame(frame);
 }
 

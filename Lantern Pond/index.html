@@ -9,7 +9,7 @@
 <meta property="og:description" content="GPU and processor architecture: a SIMT GPGPU on an FPGA, CUDA, RISC-V, operating systems. A portfolio drawn as a koi pond in the rain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1028,24 +1028,26 @@
   <div class="row"><button id="enterS">enter ♪</button><button class="q" id="enterQ">enter quietly</button></div>
 </div>
 
-<!-- the pond: plain scripts, loaded in this order (later files use things from earlier ones) -->
-<script src="js/config.js"></script>
-<script src="js/title-image.js"></script>
-<script src="js/util.js"></script>
-<script src="js/grid.js"></script>
-<script src="js/title.js"></script>
-<script src="js/koi.js"></script>
-<script src="js/lanterns.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/state.js"></script>
-<script src="js/controls.js"></script>
-<script src="js/page-link.js"></script>
-<script src="js/input.js"></script>
-<script src="js/simulation.js"></script>
-<script src="js/leaves.js"></script>
-<script src="js/fast-paint.js"></script>
-<script src="js/render.js"></script>
-<script src="js/main.js"></script>
-<script src="js/extras.js"></script>
+<!-- the pond: plain scripts, loaded in this order (later files use things from earlier ones).
+     Raise every ?v= here (and on style.css, at the top) whenever a script or the styles change: browsers keep
+     old copies, and an old file next to a new one can break the pond. -->
+<script src="js/config.js?v=1"></script>
+<script src="js/title-image.js?v=1"></script>
+<script src="js/util.js?v=1"></script>
+<script src="js/grid.js?v=1"></script>
+<script src="js/title.js?v=1"></script>
+<script src="js/koi.js?v=1"></script>
+<script src="js/lanterns.js?v=1"></script>
+<script src="js/audio.js?v=1"></script>
+<script src="js/state.js?v=1"></script>
+<script src="js/controls.js?v=1"></script>
+<script src="js/page-link.js?v=1"></script>
+<script src="js/input.js?v=1"></script>
+<script src="js/simulation.js?v=1"></script>
+<script src="js/leaves.js?v=1"></script>
+<script src="js/fast-paint.js?v=1"></script>
+<script src="js/render.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+<script src="js/extras.js?v=1"></script>
 </body>
 </html>
