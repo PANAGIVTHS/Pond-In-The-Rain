@@ -12,6 +12,7 @@ const moodSections = ["top", ...Object.keys(CONFIG.moods).filter(k => k !== "top
 
 function pageLink(dt) {
   scrollParallax();
+  surfaceCheck(dt);
 
   // the section whose top has passed the middle of the screen sets the mood (hidden sections don't count)
   let current = "top";
@@ -103,5 +104,5 @@ function slideRaindrop() {
   drop.style.setProperty("--y", r.height * rnd(0.3, 0.9) + "px");
   drop.style.setProperty("--d", rnd(3, 6) + "s");
   drop.addEventListener("animationend", () => drop.remove());
-  el.appendChild(drop);
+  el.prepend(drop); // first, not last: the cards style their last paragraph, so a drop at the end made them jump
 }
