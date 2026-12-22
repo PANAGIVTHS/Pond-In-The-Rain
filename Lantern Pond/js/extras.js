@@ -56,13 +56,13 @@ $("filterClear").onclick = () => {
 };
 
 /* ---- keyboard: / to jump anywhere, ← → between projects, esc to go back ---- */
-const listOf = p => p.querySelector("a.back").hash.slice(1); // the list a page belongs to: "projects" or "coursework"
+const listOf = p => p.querySelector("a.back").hash.slice(1); // the list a page belongs to: "projects", "coursework" or "side"
 const nextOf = p => p.querySelector("a.next").hash.slice(1); // the arrow keys follow the page's own "next" link
 const JUMPS = [
-  ...["about", "projects", "coursework", "experience", "tools", "contact"]
+  ...["about", "projects", "coursework", "side", "experience", "tools", "contact"]
     .filter(id => $(id))
-    .map(id => ({ id, kind: "section", label: id === "projects" ? "selected work" : id })),
-  ...projectPages.map(p => ({ id: p.id, kind: listOf(p) === "coursework" ? "course" : "project", label: p.querySelector("h2").textContent })),
+    .map(id => ({ id, kind: "section", label: { projects: "selected work", side: "side projects" }[id] || id })),
+  ...projectPages.map(p => ({ id: p.id, kind: { coursework: "course", side: "side" }[listOf(p)] || "project", label: p.querySelector("h2").textContent })),
 ];
 const pal = $("palette"), palIn = $("palIn"), palList = $("palList");
 let palItems = [], palSel = 0;

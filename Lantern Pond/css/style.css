@@ -146,6 +146,12 @@ section {
     0 0 calc(var(--warm) * 60px) rgba(255, 150, 60, calc(var(--warm) * 0.22)),
     inset 0 0 calc(var(--warm) * 40px) rgba(255, 150, 60, calc(var(--warm) * 0.07));
 }
+/* slow machines: no blur behind the cards, a slightly darker glass instead (see watchSpeed in main.js) */
+body.lite .glass {
+  background: rgba(5, 15, 21, 0.86);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 body.flash .glass {
   border-color: rgba(220, 235, 255, 0.55);
   transition: border-color 0.05s;
@@ -489,11 +495,6 @@ body.proj-view #contact {
 }
 .person a:hover {
   color: #ffb98a;
-}
-.also {
-  margin: 18px 0 0;
-  font-size: 12px;
-  color: var(--mist);
 }
 .lnk.inline {
   margin-right: 0;
@@ -1052,5 +1053,5 @@ body.day .ftag { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); backgroun
   #nav.on ~ #ui #bRain,
   #nav.on ~ #ui #bSound { display: none; }
   #ui { left: 12px; right: 12px; justify-content: flex-end; gap: 5px; }
-  #ui button { padding: 6px 8px; }
+  #ui button { padding: 6px; }
 }

@@ -62,6 +62,7 @@ function resize() {
   koiG = new Float32Array(N);
   koiB = new Float32Array(N);
 
+  paintedText = null; // repaint every cell at the new size (and once the web fonts arrive)
   buildTitle();
   placePads();
   // nav lanterns get new homes in the side margins

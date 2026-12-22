@@ -2,9 +2,31 @@
    Start-up and the frame loop.
    ============================================================================= */
 
+// If the browser can't keep up, the pond gets lighter in two steps:
+// 1. the cards stop blurring the water behind them, 2. the pond is drawn on every other frame.
+let effort = 0, slowTime = 0, slowFrames = 0, lastTick = 0, skipNext = false;
+function watchSpeed(now) {
+  const d = now - lastTick;
+  lastTick = now;
+  if (d > 250 || effort > 1) return; // a pause (a background tab), or nothing left to drop
+  slowTime += d;
+  if (++slowFrames < 90) return;
+  if (slowTime / slowFrames > 22) {
+    effort++;
+    document.body.classList.add("lite");
+  }
+  slowTime = slowFrames = 0;
+}
+
 function frame(now) {
   if (document.body.classList.contains("plain")) {
     lastFrame = now;
+    requestAnimationFrame(frame);
+    return;
+  }
+  watchSpeed(now);
+  skipNext = effort > 1 && !skipNext;
+  if (skipNext) {
     requestAnimationFrame(frame);
     return;
   }

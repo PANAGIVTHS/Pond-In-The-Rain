@@ -4,7 +4,7 @@
    2. koi, deepest first, into the koi layer
    3. composite: every cell becomes koi or water, plus ripples, light, mood, lightning
    4. things on the surface: lily pads, leaves, the name, rain, food, sparks, lanterns
-   5. paint: one character per cell onto the canvas
+   5. paint: one character per cell onto the canvas (only the cells that changed)
    ============================================================================= */
 
 const KOI_RAMP = "@%#&8o*+:"; // koi shading: dense in shadow → sparse in light
@@ -451,13 +451,79 @@ function drawLanterns() {
 }
 
 /** puts it all on the canvas: background, lantern glows, leaf tints, the characters, then the kanji */
-function paint({ glows, kanji }) {
-  ctx.fillStyle = `rgb(${PAL.bg[0]},${PAL.bg[1]},${PAL.bg[2]})`;
-  ctx.fillRect(0, 0, W, H);
-  if (flash > 0.02) {
-    ctx.fillStyle = `rgba(150,170,190,${flash * 0.12})`;
-    ctx.fillRect(0, 0, W, H);
+// ---- the painted cells are kept between frames ----
+// Drawing text is the slowest part of a frame, but only about a tenth of the cells change from one frame
+// to the next. So the cells live on a canvas of their own, and only the ones that changed are repainted.
+const cellCanvas = document.createElement("canvas");
+const cellCtx = cellCanvas.getContext("2d", { alpha: false });
+let paintedText, paintedBack; // what each cell was last painted with: character + colour, background
+let cellBack;                 // this frame's background of each cell (water, plus any tint)
+let cellUnderGlow;            // 1 where a lantern's glow lies: those characters are drawn over it, every frame
+let sweepRow = 0;             // one row per frame is repainted anyway, so nothing stray can linger
+
+function resetCellCanvas() {
+  cellCanvas.width = canvas.width;
+  cellCanvas.height = canvas.height;
+  paintedText = new Uint32Array(N).fill(0xffffffff);
+  paintedBack = new Uint32Array(N).fill(0xffffffff);
+  cellBack = new Uint32Array(N);
+  cellUnderGlow = new Uint8Array(N);
+}
+
+/** a cell's character and colour as one number (0 = blank); colours have 5 bits per channel, like rgb() */
+function textKey(k) {
+  const ch = cellGlyph[k];
+  if (!ch || ch === " ") return 0;
+  const r = clamp(cellR[k], 0, 255) >> 3, g = clamp(cellG[k], 0, 255) >> 3, b = clamp(cellB[k], 0, 255) >> 3;
+  return ((ch.charCodeAt(0) << 15) | (r << 10) | (g << 5) | b) >>> 0;
+}
+
+function paintCells(glows) {
+  if (cellCanvas.width !== canvas.width || cellCanvas.height !== canvas.height || !paintedText || paintedText.length !== N) resetCellCanvas();
+  const D = canvas.width / W, c = cellCtx;
+
+  // backgrounds: the water (lighter during lightning), then the tints on top of each other
+  const f = flash > 0.02 ? flash * 0.12 : 0, bg = PAL.bg;
+  cellBack.fill((lerp(bg[0], 150, f) << 16) | (lerp(bg[1], 170, f) << 8) | lerp(bg[2], 190, f));
+  for (let n = 0; n < cellTints.length; n += 6) {
+    const i = cellTints[n], j = cellTints[n + 1], a = cellTints[n + 5];
+    if (i < 0 || i >= COLS || j < 0 || j >= ROWS) continue;
+    const k = j * COLS + i, v = cellBack[k];
+    const r = lerp(v >> 16, clamp(cellTints[n + 2], 0, 255), a), g = lerp((v >> 8) & 255, clamp(cellTints[n + 3], 0, 255), a), b = lerp(v & 255, clamp(cellTints[n + 4], 0, 255), a);
+    cellBack[k] = (r << 16) | (g << 8) | b;
   }
+  cellUnderGlow.fill(0);
+  for (const [x, y, w, h] of glows) {
+    const i0 = Math.max(0, ((x - w * 0.4) / CW) | 0), i1 = Math.min(COLS - 1, ((x + w * 1.4) / CW) | 0);
+    const j0 = Math.max(0, ((y - h * 0.6) / CH) | 0), j1 = Math.min(ROWS - 1, ((y + h * 1.6) / CH) | 0);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) cellUnderGlow[j * COLS + i] = 1;
+  }
+
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.font = `${FS * D}px ${FONT}`;
+  c.textBaseline = "middle";
+  c.textAlign = "left";
+  sweepRow = (sweepRow + 1) % ROWS;
+  for (let j = 0; j < ROWS; j++) {
+    const y0 = Math.round(j * CH * D), y1 = Math.round((j + 1) * CH * D), y = (j + 0.5) * CH * D;
+    for (let i = 0; i < COLS; i++) {
+      const k = j * COLS + i, text = cellUnderGlow[k] ? 0 : textKey(k), back = cellBack[k];
+      if (text === paintedText[k] && back === paintedBack[k] && j !== sweepRow) continue;
+      paintedText[k] = text;
+      paintedBack[k] = back;
+      const x0 = Math.round(i * CW * D);
+      c.fillStyle = `rgb(${back >> 16},${(back >> 8) & 255},${back & 255})`;
+      c.fillRect(x0, y0, Math.round((i + 1) * CW * D) - x0, y1 - y0);
+      if (!text) continue;
+      c.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
+      c.fillText(cellGlyph[k], i * CW * D, y);
+    }
+  }
+  ctx.drawImage(cellCanvas, 0, 0, W, H);
+}
+
+function paint({ glows, kanji }) {
+  paintCells(glows);
   for (const [x, y, w, h, a] of glows) {
     ctx.fillStyle = `rgba(255,150,60,${a})`;
     ctx.fillRect(x, y, w, h);
@@ -467,28 +533,16 @@ function paint({ glows, kanji }) {
     ctx.fillStyle = g;
     ctx.fillRect(x - w * 0.4, y - h * 0.6, w * 1.8, h * 2.2);
   }
-  for (let n = 0; n < cellTints.length; n += 6) {
-    ctx.fillStyle = `rgba(${cellTints[n + 2] | 0},${cellTints[n + 3] | 0},${cellTints[n + 4] | 0},${cellTints[n + 5].toFixed(2)})`;
-    ctx.fillRect(cellTints[n] * CW - 0.5, cellTints[n + 1] * CH - 0.5, CW + 1, CH + 1);
-  }
 
   ctx.font = `${FS}px ${FONT}`;
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
-  let lastStyle = null; // only change fillStyle when the colour changes
-  for (let j = 0; j < ROWS; j++) {
-    const y = (j + 0.5) * CH;
-    for (let i = 0; i < COLS; i++) {
-      const k = j * COLS + i, ch = cellGlyph[k];
-      if (ch === " " || !ch) continue;
-      const s = rgb(cellR[k], cellG[k], cellB[k]);
-      if (s !== lastStyle) {
-        ctx.fillStyle = s;
-        lastStyle = s;
-      }
-      ctx.fillText(ch, i * CW, y);
-    }
+  for (let k = 0; k < N; k++) {
+    if (!cellUnderGlow[k] || !textKey(k)) continue;
+    ctx.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
+    ctx.fillText(cellGlyph[k], (k % COLS) * CW, (((k / COLS) | 0) + 0.5) * CH);
   }
+  let lastStyle = null; // only change fillStyle when the colour changes
 
   // the name, on its own grid, where nothing else has claimed the pond cell under it since drawTitle
   if (nameFade > 0.01 && nameCells.length) {
