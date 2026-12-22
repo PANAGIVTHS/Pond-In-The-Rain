@@ -9,7 +9,7 @@
 <meta property="og:description" content="GPU and processor architecture: a SIMT GPGPU on an FPGA, CUDA, RISC-V, operating systems. A portfolio drawn as a koi pond in the rain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -60,8 +60,8 @@
           <p>An air-gap covert channel: a user-space program modulates DDR bus activity and an SDR two metres away decodes an AES key from the radio noise.</p>
           <div class="chips"><span>C</span><span>SDR</span><span>GNU Radio</span><span>DDR</span><span>EM side channels</span></div>
           <a class="lnk" href="#project-airgap">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open wide" data-open="course-ece333"><img class="clip" src="img/ece333/board.webp" alt="" loading="lazy"><div class="hk">画</div><div class="tag">HARDWARE · VERILOG · FPGA</div><h3>FPGA drivers from scratch: buttons to VGA video</h3>
-          <p>Seven-segment, UART, VGA and SPI drivers for an Artix-7 board, designed alone in Verilog with no processor and no ready-made display or serial cores: exact sync timing, pixels fetched from block RAM ahead of the beam, and video on a real monitor.</p>
+        <article class="glass proj open wide" data-open="course-ece333"><img class="clip" src="img/ece333/bad-apple.webp" alt="" loading="lazy"><div class="hk">画</div><div class="tag">HARDWARE · VERILOG · FPGA</div><h3>FPGA drivers from scratch: buttons to VGA video</h3>
+          <p>Seven-segment, UART, VGA and SPI drivers for an Artix-7 board, designed alone in Verilog with no processor and no ready-made display or serial cores: exact sync timing, pixels fetched from block RAM ahead of the beam, and images, videos and sprites on a real monitor.</p>
           <div class="chips"><span>Verilog</span><span>Vivado</span><span>VGA</span><span>UART</span><span>SPI</span><span>BRAM</span></div>
           <a class="lnk" href="#course-ece333">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a></article>
         <article class="glass proj open" data-open="project-cv32e40p"><div class="hk">核</div><div class="tag">HARDWARE · MICROARCHITECTURE</div><h3>Faster CV32E40P by removing forwarding</h3>
@@ -607,7 +607,6 @@
           <div><b>8</b><span>UART speeds, 300 to 115200 baud</span></div>
           <div><b>20</b><span>testbench files</span></div>
         </div>
-        <figure><img src="img/ece333/board.webp" alt="The Nexys A7 board: a button press sends the next message over the UART, and the received characters appear on the seven-segment displays" loading="lazy"><figcaption>On the board: a button press sends the next message through the UART, and what arrives shows on the seven-segment displays.</figcaption></figure>
 
         <h3>VGA: racing the beam</h3>
         <p>A VGA monitor waits for nothing. Every 40 ns the next pixel has to be on the wires, and the sync pulses must land on exact cycles. One reusable state machine
@@ -618,18 +617,59 @@
           <tr><td>HSYNC (cycles)</td><td>96</td><td>48</td><td>640</td><td>16</td></tr>
           <tr><td>VSYNC (cycles)</td><td>1 600</td><td>23 200</td><td>384 000</td><td>8 000</td></tr>
         </table>
-        <p>Pictures are 128 × 96 pixels in block RAM and are scaled up five times on the way out. Block RAM answers a cycle after it is asked, so the scaler
+        <p>Everything is drawn from the same 128 × 96 pixel grid, scaled up five times on its way to the screen. Block RAM answers a cycle after it is asked, so the scaler
           <span class="em">requests the next pixel two cycles early</span>, and it is ready exactly when the beam gets there.</p>
         <ul>
-          <li><b>image:</b> a test pattern in block RAM, one memory per colour</li>
-          <li><b>video:</b> 13 frames of a black-and-white animation, one new frame every 15 screen refreshes (4 per second); by my estimate the board's block RAM has room for more than 60</li>
-          <li><b>sprite:</b> a 32 × 32 picture drawn over either one, moved by a controller that bounces it off the edges of the screen</li>
+          <li><b>images:</b> any 128 × 96 picture, with one block RAM per colour</li>
+          <li><b>videos:</b> one memory per frame, and a parameter for how many screen refreshes each frame stays up. The demo plays 13 frames of <em>Bad Apple!!</em> at 4 per second; by my
+            estimate the board's block RAM has room for more than 60</li>
+          <li><b>sprites:</b> self-contained modules, so a design can have as many as it needs. Size, starting position, speed and whether it collides are parameters; each sprite takes a screen position, says which pixels are its own,
+            and can point to a next sprite. A movement controller moves them and bounces them off the edges of the screen</li>
         </ul>
         <div class="pair">
-          <figure><img src="img/ece333/vga-image.jpg" alt="The test pattern on a monitor" loading="lazy"><figcaption>The test image, on a real monitor.</figcaption></figure>
-          <figure><img src="img/ece333/vga-video.webp" alt="The animation playing on a monitor" loading="lazy"><figcaption>Video, played straight from block RAM.</figcaption></figure>
+          <figure><img src="img/ece333/vga-image.jpg" alt="The test pattern on a monitor" loading="lazy"><figcaption>An image: the test pattern, on a real monitor.</figcaption></figure>
+          <figure><img src="img/ece333/vga-video.webp" alt="The animation playing on a monitor" loading="lazy"><figcaption>A video, played straight from block RAM.</figcaption></figure>
         </div>
-        <figure class="light"><img src="img/ece333/vga-dataflow.png" alt="Dataflow of the VGA controller: pixel clock, horizontal and vertical counters, sync handlers, address generator, pixel unit and BRAM" loading="lazy"><figcaption>Dataflow of the VGA controller, from the original design notes.</figcaption></figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 356" role="img" aria-label="VGA controller: a 25 MHz clock drives two sync state machines and an address generator; the pixel unit holds images and video frames in block RAM; any number of sprites are drawn over the picture on the way to the VGA port">
+            <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dgA"/></marker></defs>
+            <rect class="dgB" x="10" y="142" width="100" height="70" rx="5"/>
+            <text class="dgT" x="60" y="166" text-anchor="middle">pixel clock</text><text class="dgS" x="60" y="184" text-anchor="middle">MMCM</text><text class="dgC" x="60" y="200" text-anchor="middle">100 → 25 MHz</text>
+            <rect class="dgB" x="154" y="14" width="136" height="58" rx="5"/>
+            <text class="dgT" x="222" y="37" text-anchor="middle">sync FSM</text><text class="dgS" x="222" y="56" text-anchor="middle">horizontal</text>
+            <rect class="dgB" x="154" y="142" width="136" height="70" rx="5"/>
+            <text class="dgT" x="222" y="166" text-anchor="middle">address generator</text><text class="dgS" x="222" y="184" text-anchor="middle">×5 upscaler</text><text class="dgC" x="222" y="200" text-anchor="middle">asks 2 cycles early</text>
+            <rect class="dgB" x="154" y="284" width="136" height="58" rx="5"/>
+            <text class="dgT" x="222" y="307" text-anchor="middle">sync FSM</text><text class="dgS" x="222" y="326" text-anchor="middle">vertical</text>
+
+            <rect class="dgG" x="344" y="84" width="196" height="140" rx="6"/>
+            <text class="dgT" x="442" y="103" text-anchor="middle">pixel unit</text>
+            <rect class="dgB" x="356" y="114" width="172" height="44" rx="4"/>
+            <text class="dgT" x="442" y="133" text-anchor="middle">images</text><text class="dgC" x="442" y="149" text-anchor="middle">R · G · B block RAM</text>
+            <rect class="dgB" x="356" y="168" width="172" height="44" rx="4"/>
+            <text class="dgT" x="442" y="187" text-anchor="middle">videos</text><text class="dgC" x="442" y="203" text-anchor="middle">a block RAM per frame</text>
+            <rect class="dgH" x="344" y="236" width="196" height="50" rx="5"/>
+            <text class="dgT" x="442" y="257" text-anchor="middle">sprites 0 … N</text><text class="dgC" x="442" y="274" text-anchor="middle">artwork ROM · movement controller</text>
+
+            <rect class="dgB" x="580" y="142" width="76" height="70" rx="5"/>
+            <text class="dgT" x="618" y="166" text-anchor="middle">overlay</text><text class="dgS" x="618" y="184" text-anchor="middle">sprites</text><text class="dgS" x="618" y="198" text-anchor="middle">on top</text>
+            <rect class="dgB" x="694" y="14" width="56" height="328" rx="5"/>
+            <text class="dgT" x="722" y="175" text-anchor="middle">VGA</text><text class="dgS" x="722" y="193" text-anchor="middle">port</text>
+
+            <path class="dgL" d="M110 177H154" marker-end="url(#ah4)"/>
+            <path class="dgL" d="M132 177V43H154" marker-end="url(#ah4)"/><path class="dgL" d="M132 177V313H154" marker-end="url(#ah4)"/>
+            <path class="dgL" d="M222 72V142" marker-end="url(#ah4)"/><text class="dgC" x="230" y="110">displaying</text>
+            <path class="dgL" d="M222 284V212" marker-end="url(#ah4)"/><text class="dgC" x="230" y="252">displaying</text>
+            <path class="dgL" d="M290 177H344" marker-end="url(#ah4)"/><text class="dgC" x="315" y="169" text-anchor="middle">x, y</text>
+            <path class="dgL" d="M317 177V261H344" marker-end="url(#ah4)"/>
+            <path class="dgL" d="M540 177H580" marker-end="url(#ah4)"/>
+            <path class="dgL" d="M540 261H618V212" marker-end="url(#ah4)"/>
+            <path class="dgL" d="M656 177H694" marker-end="url(#ah4)"/><text class="dgC" x="674" y="169" text-anchor="middle">RGB</text>
+            <path class="dgL" d="M290 43H694" marker-end="url(#ah4)"/><text class="dgC" x="492" y="35" text-anchor="middle">HSYNC</text>
+            <path class="dgL" d="M290 313H694" marker-end="url(#ah4)"/><text class="dgC" x="492" y="305" text-anchor="middle">VSYNC</text>
+          </svg>
+          <figcaption>The VGA controller, drawn from the Verilog. The two sync state machines are the same module with different timings.</figcaption>
+        </figure>
 
         <h3>UART: agreeing without a clock</h3>
         <p>The two ends of a serial line share no clock, only a promise about speed. The receiver samples faster than the bits arrive, finds the start bit, and reads
@@ -1010,23 +1050,23 @@
 <!-- the pond: plain scripts, loaded in this order (later files use things from earlier ones).
      Raise every ?v= here (and on style.css, at the top) whenever a script or the styles change: browsers keep
      old copies, and an old file next to a new one can break the pond. -->
-<script src="js/config.js?v=3"></script>
-<script src="js/title-image.js?v=3"></script>
-<script src="js/util.js?v=3"></script>
-<script src="js/grid.js?v=3"></script>
-<script src="js/title.js?v=3"></script>
-<script src="js/koi.js?v=3"></script>
-<script src="js/lanterns.js?v=3"></script>
-<script src="js/audio.js?v=3"></script>
-<script src="js/state.js?v=3"></script>
-<script src="js/controls.js?v=3"></script>
-<script src="js/page-link.js?v=3"></script>
-<script src="js/input.js?v=3"></script>
-<script src="js/simulation.js?v=3"></script>
-<script src="js/leaves.js?v=3"></script>
-<script src="js/fast-paint.js?v=3"></script>
-<script src="js/render.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
-<script src="js/extras.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/title-image.js?v=4"></script>
+<script src="js/util.js?v=4"></script>
+<script src="js/grid.js?v=4"></script>
+<script src="js/title.js?v=4"></script>
+<script src="js/koi.js?v=4"></script>
+<script src="js/lanterns.js?v=4"></script>
+<script src="js/audio.js?v=4"></script>
+<script src="js/state.js?v=4"></script>
+<script src="js/controls.js?v=4"></script>
+<script src="js/page-link.js?v=4"></script>
+<script src="js/input.js?v=4"></script>
+<script src="js/simulation.js?v=4"></script>
+<script src="js/leaves.js?v=4"></script>
+<script src="js/fast-paint.js?v=4"></script>
+<script src="js/render.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/extras.js?v=4"></script>
 </body>
 </html>
