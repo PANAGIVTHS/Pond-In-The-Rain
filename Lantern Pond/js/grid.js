@@ -42,7 +42,7 @@ function resize() {
   SC = FS / 14;
   ctx.font = `${FS}px ${FONT}`;
   CW = ctx.measureText("M").width;
-  CH = Math.round(FS * 1.22);
+  CH = Math.round(FS * 1.22 * DPR) / DPR; // a whole number of screen pixels, so painted rows can be reused while scrolling
   COLS = Math.ceil(W / CW);
   ROWS = Math.ceil(H / CH);
   N = COLS * ROWS;

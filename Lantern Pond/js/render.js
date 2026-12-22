@@ -22,7 +22,7 @@ function render() {
   lanternGlow.fill(0);
   koiShadow.fill(0);
   koiDepth.fill(-1);
-  const aspect = CH / CW, scrollRows = scrollPix / CH;
+  const aspect = CH / CW, scrollRows = Math.floor(scrollPix / CH); // whole rows: see cellCanvas
 
   drawCaustics(aspect, scrollRows);
   drawRipples();
@@ -277,7 +277,7 @@ function composite(aspect, scrollRows) {
           r += rp * P.ripple[0];
           g += rp * P.ripple[1];
           b += rp * P.ripple[2];
-        } else ch = L > 0.62 ? "~" : L > 0.4 ? "-" : L > 0.2 ? "·" : dn > 0.8 && hash2(i, j) > 0.93 ? "." : " ";
+        } else ch = L > 0.62 ? "~" : L > 0.4 ? "-" : L > 0.2 ? "·" : dn > 0.8 && hash2(i, j + scrollRows) > 0.93 ? "." : " ";
       }
       if (fl > 0.001) {
         r += fl * P.flash[0];
@@ -454,16 +454,20 @@ function drawLanterns() {
 // ---- the painted cells are kept between frames ----
 // Drawing text is the slowest part of a frame, but only about a tenth of the cells change from one frame
 // to the next. So the cells live on a canvas of their own, and only the ones that changed are repainted.
+// Scrolling drifts the water by whole rows. That canvas is a loop of rows, so a drift only moves its starting
+// row (topRow): what's painted stays where it is, and just the rows coming into view are painted.
 const cellCanvas = document.createElement("canvas");
 const cellCtx = cellCanvas.getContext("2d", { alpha: false });
 let paintedText, paintedBack; // what each cell was last painted with: character + colour, background
 let cellBack;                 // this frame's background of each cell (water, plus any tint)
 let cellUnderGlow;            // 1 where a lantern's glow lies: those characters are drawn over it, every frame
+let rowPx, topRow = 0;         // a row's height in screen pixels, and the canvas row shown at the top
 let sweepRow = 0;             // one row per frame is repainted anyway, so nothing stray can linger
 
 function resetCellCanvas() {
   cellCanvas.width = canvas.width;
-  cellCanvas.height = canvas.height;
+  rowPx = Math.round((CH * canvas.width) / W);
+  cellCanvas.height = ROWS * rowPx;
   paintedText = new Uint32Array(N).fill(0xffffffff);
   paintedBack = new Uint32Array(N).fill(0xffffffff);
   cellBack = new Uint32Array(N);
@@ -479,7 +483,7 @@ function textKey(k) {
 }
 
 function paintCells(glows) {
-  if (cellCanvas.width !== canvas.width || cellCanvas.height !== canvas.height || !paintedText || paintedText.length !== N) resetCellCanvas();
+  if (cellCanvas.width !== canvas.width || !paintedText || paintedText.length !== N) resetCellCanvas();
   const D = canvas.width / W, c = cellCtx;
 
   // backgrounds: the water (lighter during lightning), then the tints on top of each other
@@ -504,22 +508,29 @@ function paintCells(glows) {
   c.textBaseline = "middle";
   c.textAlign = "left";
   sweepRow = (sweepRow + 1) % ROWS;
+  topRow = ((Math.floor(scrollPix / CH) % ROWS) + ROWS) % ROWS;
   for (let j = 0; j < ROWS; j++) {
-    const y0 = Math.round(j * CH * D), y1 = Math.round((j + 1) * CH * D), y = (j + 0.5) * CH * D;
+    const row = (j + topRow) % ROWS, y0 = row * rowPx, y = y0 + rowPx / 2;
     for (let i = 0; i < COLS; i++) {
-      const k = j * COLS + i, text = cellUnderGlow[k] ? 0 : textKey(k), back = cellBack[k];
-      if (text === paintedText[k] && back === paintedBack[k] && j !== sweepRow) continue;
-      paintedText[k] = text;
-      paintedBack[k] = back;
+      const k = j * COLS + i, p = row * COLS + i, text = cellUnderGlow[k] ? 0 : textKey(k), back = cellBack[k];
+      if (text === paintedText[p] && back === paintedBack[p] && j !== sweepRow) continue;
+      paintedText[p] = text;
+      paintedBack[p] = back;
       const x0 = Math.round(i * CW * D);
       c.fillStyle = `rgb(${back >> 16},${(back >> 8) & 255},${back & 255})`;
-      c.fillRect(x0, y0, Math.round((i + 1) * CW * D) - x0, y1 - y0);
+      c.fillRect(x0, y0, Math.round((i + 1) * CW * D) - x0, rowPx);
       if (!text) continue;
       c.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
       c.fillText(cellGlyph[k], i * CW * D, y);
     }
   }
-  ctx.drawImage(cellCanvas, 0, 0, W, H);
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // the loop, unrolled: from the top row down, then the rest from its beginning
+  const cut = topRow * rowPx, below = cellCanvas.height - cut, w = cellCanvas.width;
+  ctx.drawImage(cellCanvas, 0, cut, w, below, 0, 0, w, below);
+  if (cut) ctx.drawImage(cellCanvas, 0, 0, w, cut, 0, below, w, cut);
+  ctx.restore();
 }
 
 function paint({ glows, kanji }) {

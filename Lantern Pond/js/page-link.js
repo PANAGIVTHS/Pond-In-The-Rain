@@ -41,6 +41,7 @@ function pageLink(dt) {
   }
 }
 
+let lastStir = 0;
 /** the whole pond drifts at 35% of the scroll speed; fast scrolling stirs the water */
 function scrollParallax() {
   const dy = scrollY - lastScrollY;
@@ -61,7 +62,10 @@ function scrollParallax() {
     if (p.y < -p.radius * 1.2) p.y += H + p.radius * 2.4;
     else if (p.y > H + p.radius * 1.2) p.y -= H + p.radius * 2.4;
   }
-  if (Math.abs(dy) > 6) for (let n = 0; n < 2; n++) addRipple(rnd(0, W), rnd(0, H), rnd(20, 40) * SC, 0.35, 40);
+  if (Math.abs(dy) > 6 && t - lastStir > 0.12) {
+    lastStir = t; // a few at a time: every ripple means more of the pond to repaint, just when scrolling needs the speed
+    for (let n = 0; n < 2; n++) addRipple(rnd(0, W), rnd(0, H), rnd(20, 40) * SC, 0.35, 40);
+  }
 }
 
 /** each visible card: border tinted by the koi most under it, warmth from nearby lanterns */
