@@ -42,7 +42,6 @@ const CONFIG = {
     "project-fpga-hls": { rain: 0.8,  warm: 0.4,  moon: 0 },
     "project-agentsync":  { rain: 0.7,  warm: 0.2,  moon: 0.4 },
     "project-enchanting": { rain: 0.5,  warm: 0.5,  moon: 0.2 },
-    "project-textures":   { rain: 0.8,  warm: 0.35, moon: 0.1 },
     "course-ece216":    { rain: 0.9,  warm: 0.3,  moon: 0.2 },
     "course-ece333":    { rain: 0.9,  warm: 0.3,  moon: 0.2 },
     "course-ece219":    { rain: 0.9,  warm: 0.3,  moon: 0.2 },

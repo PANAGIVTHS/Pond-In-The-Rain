@@ -161,18 +161,18 @@ try {
   setDay(false);
 }
 
-/* ---- koi fill: the coloured cells behind the fish bodies, on or off ---- */
+/* ---- koi fill: the coloured cells behind the fish bodies; on unless the visitor turned it off ---- */
 const btnFill = $("bFill");
 function setFill(on) {
   koiFillOn = on;
   btnFill.classList.toggle("off", !on);
   try {
-    localStorage.setItem("pondNoFill", on ? "" : "1");
+    localStorage.setItem("pondFillOff", on ? "" : "1");
   } catch (e) {}
 }
 btnFill.onclick = () => setFill(!koiFillOn);
 try {
-  setFill(!localStorage.getItem("pondNoFill"));
+  setFill(!localStorage.getItem("pondFillOff"));
 } catch (e) {
   setFill(true);
 }

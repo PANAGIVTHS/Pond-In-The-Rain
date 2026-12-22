@@ -1071,3 +1071,6 @@ body.day .ftag { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); backgroun
 
 /* course names in the experience list look like tags but don't filter anything */
 .chips.static span { cursor: default; }
+
+/* the board clip: a taller strip, keeping the lit digits at the bottom in view */
+.proj.wide .clip { height: 230px; object-position: 50% 88%; }

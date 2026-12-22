@@ -9,7 +9,7 @@
 <meta property="og:description" content="GPU and processor architecture: a SIMT GPGPU on an FPGA, CUDA, RISC-V, operating systems. A portfolio drawn as a koi pond in the rain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -60,6 +60,10 @@
           <p>An air-gap covert channel: a user-space program modulates DDR bus activity and an SDR two metres away decodes an AES key from the radio noise.</p>
           <div class="chips"><span>C</span><span>SDR</span><span>GNU Radio</span><span>DDR</span><span>EM side channels</span></div>
           <a class="lnk" href="#project-airgap">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open wide" data-open="course-ece333"><img class="clip" src="img/ece333/board.webp" alt="" loading="lazy"><div class="hk">画</div><div class="tag">HARDWARE · VERILOG · FPGA</div><h3>FPGA drivers from scratch: buttons to VGA video</h3>
+          <p>Seven-segment, UART, VGA and SPI drivers for an Artix-7 board, designed alone in Verilog with no processor and no ready-made display or serial cores: exact sync timing, pixels fetched from block RAM ahead of the beam, and video on a real monitor.</p>
+          <div class="chips"><span>Verilog</span><span>Vivado</span><span>VGA</span><span>UART</span><span>SPI</span><span>BRAM</span></div>
+          <a class="lnk" href="#course-ece333">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a></article>
         <article class="glass proj open" data-open="project-cv32e40p"><div class="hk">核</div><div class="tag">HARDWARE · MICROARCHITECTURE</div><h3>Faster CV32E40P by removing forwarding</h3>
           <p>Removing selected forwarding paths from an open-source RISC-V core to win FPGA timing: 66.8 → 73.2 MHz, about 9% faster on most benchmarks, checked against its cost in stall cycles.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>Vivado</span><span>timing closure</span></div>
@@ -76,10 +80,6 @@
           <p>Threads without the OS: coroutines on ucontext, a timer-preempted round-robin scheduler, sleep, join, semaphores and deadlock detection, running every earlier concurrency program.</p>
           <div class="chips"><span>C</span><span>ucontext</span><span>signals</span><span>scheduling</span></div>
           <a class="lnk" href="#course-ece321">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open wide" data-open="course-ece318"><div class="hk">蔵</div><div class="tag">SYSTEMS · FILESYSTEMS</div><h3>A deduplicating filesystem</h3>
-          <p>A FUSE filesystem that stores each distinct 4 KB block once: SHA-1 content addressing, reference counts, a circular free list with defragmentation, and a persistent directory tree. It ran a Minecraft server.</p>
-          <div class="chips"><span>C</span><span>FUSE</span><span>SHA-1</span><span>Linux</span></div>
-          <a class="lnk" href="#course-ece318">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a></article>
       </div>
     </section>
 
@@ -411,7 +411,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#course-ece333">next: FPGA drivers →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -574,46 +574,7 @@
         <h3>Testing</h3>
         <p>The rules (costs, recipes, library knowledge, trade filtering) are kept apart from Minecraft's classes, so they can be tested without starting the game. Further checks compare each mixin's
           target with the game's bytecode and inspect the finished JAR. It is still a development build: live multiplayer behaviour has to be tested by playing.</p>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-textures">next: TextureGiftos →</a><a class="lnk" href="#side">← back to side projects</a>
-      </div>
-    </section>
-
-    <!-- ============ project page: TextureGiftos (shown at #project-textures) ============ -->
-    <section id="project-textures" class="projectPage" hidden>
-      <a class="back" href="#side">← all side projects</a>
-      <div class="shead"><span class="kj">剣</span>texturegiftos</div>
-      <div class="glass">
-        <div class="tag">BUILD TOOLING · PYTHON · 2026</div>
-        <h2>One resource pack, 23 Minecraft versions</h2>
-        <p>TextureGiftos gives renamed Minecraft items custom 3D models. The models are the easy part to keep: the game has changed how a resource pack selects them several times, so one pack
-          cannot serve every release. Instead of a branch per version, there is <span class="em">one source</span> and a Python build that writes the right pack for each release from 1.20.1 to 26.3.</p>
-        <div class="chips"><span>Python</span><span>GitHub Actions</span><span>JSON</span><span>Blockbench</span><span>Minecraft</span></div>
-        <div class="stats">
-          <div><b>23</b><span>game versions from one source</span></div>
-          <div><b>15</b><span>different pack formats</span></div>
-          <div><b>3</b><span>ways of selecting a model</span></div>
-          <div><b>0</b><span>third-party dependencies</span></div>
-        </div>
-
-        <h3>What changes between versions</h3>
-        <table>
-          <tr><th>versions</th><th>item models</th><th>choosing by name</th></tr>
-          <tr><td>1.20.1 – 1.21.3</td><td>overrides inside the model</td><td>needs a client mod</td></tr>
-          <tr><td>1.21.4</td><td>separate item definitions</td><td>not available, numeric ID only</td></tr>
-          <tr><td>1.21.5 – 26.3</td><td>separate item definitions</td><td>built into the game</td></tr>
-        </table>
-
-        <h3>Convert or refuse</h3>
-        <p>The build works on a copy in memory and never edits the source. It translates old overrides into the new selectors, rewrites shading and texture references for the target version, and removes duplicate
-          cases that would make the game reject a whole file. When something has no faithful equivalent, it <span class="em">stops with an error</span> instead of quietly dropping part of a model.</p>
-
-        <h3>Checked on every push</h3>
-        <ul>
-          <li>a validator follows every model and texture reference, and checks the animation metadata</li>
-          <li>GitHub Actions rebuilds and tests every release, then fails if the committed packs no longer match the source</li>
-          <li>a second tool builds one-off packs that give the same models to items from other mods</li>
-        </ul>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/TextureGiftos-MultiVersion" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-agentsync">next: AgentSync →</a><a class="lnk" href="#side">← back to side projects</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-agentsync">next: AgentSync →</a><a class="lnk" href="#side">← back to side projects</a>
       </div>
     </section>
 
@@ -622,52 +583,71 @@
       <div class="glass">
         <p>More course projects from the Electrical and Computer Engineering program at the University of Thessaly, beyond the ones under selected work.</p>
         <div class="courses">
-          <a class="course" href="#course-ece333"><span class="code">ECE333</span><b>Digital Systems Lab</b><span>FPGA drivers: 7-segment, UART, VGA, SPI accelerometer</span></a>
+          <a class="course" href="#course-ece318"><span class="code">ECE318</span><b>Operating Systems</b><span>a deduplicating FUSE filesystem, kernel modules, scheduling</span></a>
           <a class="course" href="#course-ece219"><span class="code">ECE219</span><b>Computer Organization</b><span>MIPS, a pipelined CPU in Verilog, caches</span></a>
           <a class="course" href="#course-ece216"><span class="code">ECE216</span><b>Algorithms</b><span>splitting graphs by edge betweenness, in Java and Python</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ course page: ECE333 (shown at #course-ece333) ============ -->
+    <!-- ============ project page: FPGA drivers (shown at #course-ece333) ============ -->
     <section id="course-ece333" class="projectPage" hidden>
-      <a class="back" href="#coursework">← all coursework</a>
-      <div class="shead"><span class="kj">学</span>ece333</div>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">画</span>fpga drivers</div>
       <div class="glass">
-        <div class="tag">FPGA · VERILOG · SOLO · 2024 · ECE333 DIGITAL SYSTEMS LAB</div>
-        <h2>FPGA drivers from scratch: 7-segment to VGA video</h2>
-        <p>Four lab projects on a Xilinx FPGA board, each written alone in Verilog with its own testbenches, waveform checks and report. They build up from lighting
-          segments to streaming serial data and generating a video signal, ending with an image, a short video and a moving sprite on a VGA monitor.</p>
-        <div class="chips"><span>Verilog</span><span>Vivado</span><span>testbenches</span><span>FSMs</span><span>BRAM</span><span>VGA</span><span>UART</span><span>SPI</span></div>
+        <div class="tag">HARDWARE · VERILOG · SOLO · 2024–2025 · ECE333 DIGITAL SYSTEMS LAB</div>
+        <h2>FPGA drivers from scratch: buttons to VGA video</h2>
+        <p>Four hardware drivers for a Nexys A7 board (Artix-7), designed alone in Verilog: a seven-segment display, a UART, a VGA controller and an SPI accelerometer
+          interface. There is no processor and no ready-made display or serial core: the signals come from counters and state machines I wrote, and the later drivers
+          reuse parts of the earlier ones.</p>
+        <div class="chips"><span>Verilog</span><span>Vivado</span><span>Artix-7</span><span>FSMs</span><span>BRAM</span><span>VGA</span><span>UART</span><span>SPI</span></div>
+        <div class="stats">
+          <div><b>4</b><span>drivers, one person</span></div>
+          <div><b>640×480</b><span>VGA output at 60 Hz</span></div>
+          <div><b>8</b><span>UART speeds, 300 to 115200 baud</span></div>
+          <div><b>20</b><span>testbench files</span></div>
+        </div>
+        <figure><img src="img/ece333/board.webp" alt="The Nexys A7 board: a button press sends the next message over the UART, and the received characters appear on the seven-segment displays" loading="lazy"><figcaption>On the board: a button press sends the next message through the UART, and what arrives shows on the seven-segment displays.</figcaption></figure>
 
-        <h3>Seven-segment display</h3>
-        <p>Character and anode decoders that multiplex four digits, static and then moving messages, and a debouncer so that a button press counts once.</p>
-
-        <h3>UART</h3>
-        <p>A transmitter and a receiver, each with its own baud-rate controller (a counter and a rate selector). The receiver oversamples every bit to stay aligned without
-          a shared clock, and detects parity and framing errors. <code>Tx BUSY</code> and <code>Rx VALID</code> handshakes let a new character follow immediately after the previous one;
-          testbenches covered delayed and back-to-back streams, and the design ran on the board.</p>
-
-        <h3>VGA controller</h3>
-        <p>One reusable sync FSM (back porch, display, front porch, pulse) is instantiated twice, for HSYNC and VSYNC, on a 25 MHz pixel clock; its
-          display-enable outputs drive an address generator that reads pixels from BRAM. Converting the VGA timings to clock cycles came out exact:</p>
+        <h3>VGA: racing the beam</h3>
+        <p>A VGA monitor waits for nothing. Every 40 ns the next pixel has to be on the wires, and the sync pulses must land on exact cycles. One reusable state machine
+          (pulse, back porch, display, front porch) is instantiated twice, for the horizontal and the vertical sync, on a 25 MHz clock made by the FPGA's clock manager. The standard timings
+          convert to whole clock cycles, with no rounding error:</p>
         <table>
           <tr><th>signal</th><th>pulse</th><th>back porch</th><th>display</th><th>front porch</th></tr>
           <tr><td>HSYNC (cycles)</td><td>96</td><td>48</td><td>640</td><td>16</td></tr>
           <tr><td>VSYNC (cycles)</td><td>1 600</td><td>23 200</td><td>384 000</td><td>8 000</td></tr>
         </table>
+        <p>Pictures are 128 × 96 pixels in block RAM and are scaled up five times on the way out. Block RAM answers a cycle after it is asked, so the scaler
+          <span class="em">requests the next pixel two cycles early</span>, and it is ready exactly when the beam gets there.</p>
         <ul>
-          <li>a 128 × 96 image held in BRAM and scaled to the screen</li>
-          <li>a short video: more than 60 frames stored in BRAM and played at 4 frames per second</li>
-          <li>a sprite in ROM moved by a movement controller that bounces it off the screen edges</li>
+          <li><b>image:</b> a test pattern in block RAM, one memory per colour</li>
+          <li><b>video:</b> 13 frames of a black-and-white animation, one new frame every 15 screen refreshes (4 per second); by my estimate the board's block RAM has room for more than 60</li>
+          <li><b>sprite:</b> a 32 × 32 picture drawn over either one, moved by a controller that bounces it off the edges of the screen</li>
         </ul>
+        <div class="pair">
+          <figure><img src="img/ece333/vga-image.jpg" alt="The test pattern on a monitor" loading="lazy"><figcaption>The test image, on a real monitor.</figcaption></figure>
+          <figure><img src="img/ece333/vga-video.webp" alt="The animation playing on a monitor" loading="lazy"><figcaption>Video, played straight from block RAM.</figcaption></figure>
+        </div>
         <figure class="light"><img src="img/ece333/vga-dataflow.png" alt="Dataflow of the VGA controller: pixel clock, horizontal and vertical counters, sync handlers, address generator, pixel unit and BRAM" loading="lazy"><figcaption>Dataflow of the VGA controller, from the original design notes.</figcaption></figure>
 
-        <h3>ADXL362 accelerometer</h3>
-        <p>An SPI master and a controller that configures the ADXL362 sensor, reads its acceleration registers and streams the readings to a PC terminal over the UART from the previous lab.</p>
+        <h3>UART: agreeing without a clock</h3>
+        <p>The two ends of a serial line share no clock, only a promise about speed. The receiver samples faster than the bits arrive, finds the start bit, and reads
+          each bit near its middle. It flags parity and framing errors, and <code>Tx BUSY</code> and <code>Rx VALID</code> signals let characters follow each other with no gap.
+          The testbenches cover late, back-to-back and broken streams.</p>
+
+        <h3>SPI: talking to a sensor</h3>
+        <p>The ADXL362 accelerometer is driven by three layers: a master that shifts bits at 5 MHz, a handler that turns them into read and write commands, and a state machine that resets
+          the sensor, configures it, then keeps reading its X, Y, Z and temperature registers. Readings are averaged over 16 samples, converted from binary to decimal characters
+          in hardware, and sent to a PC terminal through the UART from the second driver. (The small module that lays out the text on the terminal came with the course.)</p>
+
+        <h3>What was hard</h3>
+        <p><span class="em">Timing that simulation doesn't show.</span> The memory address could change in the middle of a clock edge, because the reset that cleared it was asynchronous. A synchroniser on the reset
+          didn't satisfy the timing tools, so I redesigned that path with a synchronous reset. Later, the long counter that times the sprite missed the pixel clock and had to be split with an extra register.</p>
+        <p><span class="em">Buttons lie.</span> A press bounces for milliseconds, thousands of clock cycles long. Every button and switch goes through a debouncer, one of the modules I reused most.</p>
 
         <div class="collab"><div class="tag">COLLABORATORS</div><p class="note">None: solo work.</p></div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece219">next: ECE219 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects/blob/main/VGA%20Driver/Lab_Report_VGA.pdf" target="_blank" rel="noopener">VGA report (pdf, Greek) →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -744,7 +724,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE216-Algorithms" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece333">next: ECE333 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE216-Algorithms" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece318">next: ECE318 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -803,7 +783,7 @@
 
     <!-- ============ project page: deduplicating filesystem (shown at #course-ece318) ============ -->
     <section id="course-ece318" class="projectPage" hidden>
-      <a class="back" href="#projects">← all work</a>
+      <a class="back" href="#coursework">← all coursework</a>
       <div class="shead"><span class="kj">蔵</span>deduplicating filesystem</div>
       <div class="glass">
         <div class="tag">SYSTEMS · C · TEAM OF 3 · 2025 · ECE318 OPERATING SYSTEMS</div>
@@ -866,7 +846,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems/blob/main/docs/reports/project-3-deduplicating-fuse-filesystem.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems/blob/main/docs/reports/project-3-deduplicating-fuse-filesystem.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#course-ece219">next: ECE219 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
@@ -925,7 +905,7 @@
               <a href="https://github.com/Tvangos" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming/blob/main/docs/presentations/project-4-user-level-threads.pdf" target="_blank" rel="noopener">slides (pdf) →</a><a class="lnk next" href="#course-ece318">next: the filesystem →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming/blob/main/docs/presentations/project-4-user-level-threads.pdf" target="_blank" rel="noopener">slides (pdf) →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -936,7 +916,6 @@
         <div class="courses">
           <a class="course" href="#project-agentsync"><span class="code">Python</span><b>AgentSync</b><span>a container where a coding agent can work but can't push</span></a>
           <a class="course" href="#project-enchanting"><span class="code">Java</span><b>Enchanting Overhaul</b><span>a Minecraft mod that takes the luck out of enchanting</span></a>
-          <a class="course" href="#project-textures"><span class="code">Python</span><b>TextureGiftos</b><span>one resource pack, built for 23 versions of the game</span></a>
         </div>
       </div>
     </section>
@@ -1031,23 +1010,23 @@
 <!-- the pond: plain scripts, loaded in this order (later files use things from earlier ones).
      Raise every ?v= here (and on style.css, at the top) whenever a script or the styles change: browsers keep
      old copies, and an old file next to a new one can break the pond. -->
-<script src="js/config.js?v=2"></script>
-<script src="js/title-image.js?v=2"></script>
-<script src="js/util.js?v=2"></script>
-<script src="js/grid.js?v=2"></script>
-<script src="js/title.js?v=2"></script>
-<script src="js/koi.js?v=2"></script>
-<script src="js/lanterns.js?v=2"></script>
-<script src="js/audio.js?v=2"></script>
-<script src="js/state.js?v=2"></script>
-<script src="js/controls.js?v=2"></script>
-<script src="js/page-link.js?v=2"></script>
-<script src="js/input.js?v=2"></script>
-<script src="js/simulation.js?v=2"></script>
-<script src="js/leaves.js?v=2"></script>
-<script src="js/fast-paint.js?v=2"></script>
-<script src="js/render.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
-<script src="js/extras.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/title-image.js?v=3"></script>
+<script src="js/util.js?v=3"></script>
+<script src="js/grid.js?v=3"></script>
+<script src="js/title.js?v=3"></script>
+<script src="js/koi.js?v=3"></script>
+<script src="js/lanterns.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/state.js?v=3"></script>
+<script src="js/controls.js?v=3"></script>
+<script src="js/page-link.js?v=3"></script>
+<script src="js/input.js?v=3"></script>
+<script src="js/simulation.js?v=3"></script>
+<script src="js/leaves.js?v=3"></script>
+<script src="js/fast-paint.js?v=3"></script>
+<script src="js/render.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/extras.js?v=3"></script>
 </body>
 </html>
