@@ -9,14 +9,23 @@
 <meta property="og:description" content="GPU and processor architecture: a SIMT GPGPU on an FPGA, CUDA, RISC-V, operating systems. A portfolio drawn as a koi pond in the rain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="vignette"></div>
 <div id="shade"></div>
 <a id="nav" href="#top">Panagiotis Tsogkas</a>
-<div id="ui"><button id="bJump" title="jump to a project, course or section (press /)">/ jump</button><button id="bRead" title="read without the pond">▤ read</button><button id="bDay" title="day mode">☼ day</button><button id="bFill" title="colour behind the koi">▦ fill</button><button id="bRain">☂ rain</button><button id="bSound">♪ sound</button></div>
+<div id="ui">
+  <button id="bJump" title="jump to a project, course or section (press /)">/ jump</button>
+  <div id="options"><div>
+    <button id="bRead" title="read without the pond"><i>▤</i> read</button>
+    <button id="bDay" title="day mode"><i>☼</i> day</button>
+    <button id="bRain" title="rain on or off"><i>☂</i> rain</button>
+    <button id="bSound" title="sound on or off"><i>♪</i> sound</button>
+  </div></div>
+  <button id="bSettings" title="settings" aria-label="settings" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 5.0L10.5 1.9L13.5 1.9L13.6 5.0L15.8 5.9L18.1 3.8L20.2 5.9L18.1 8.2L19.0 10.4L22.1 10.5L22.1 13.5L19.0 13.6L18.1 15.8L20.2 18.1L18.1 20.2L15.8 18.1L13.6 19.0L13.5 22.1L10.5 22.1L10.4 19.0L8.2 18.1L5.9 20.2L3.8 18.1L5.9 15.8L5.0 13.6L1.9 13.5L1.9 10.5L5.0 10.4L5.9 8.2L3.8 5.9L5.9 3.8L8.2 5.9Z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
+</div>
 <div id="hint">click the water · <b>right-click</b> or long-press to feed · <b>lanterns</b> are a map</div>
 
 <!-- ============================ PAGE CONTENT: edit me ============================
@@ -1050,23 +1059,23 @@
 <!-- the pond: plain scripts, loaded in this order (later files use things from earlier ones).
      Raise every ?v= here (and on style.css, at the top) whenever a script or the styles change: browsers keep
      old copies, and an old file next to a new one can break the pond. -->
-<script src="js/config.js?v=4"></script>
-<script src="js/title-image.js?v=4"></script>
-<script src="js/util.js?v=4"></script>
-<script src="js/grid.js?v=4"></script>
-<script src="js/title.js?v=4"></script>
-<script src="js/koi.js?v=4"></script>
-<script src="js/lanterns.js?v=4"></script>
-<script src="js/audio.js?v=4"></script>
-<script src="js/state.js?v=4"></script>
-<script src="js/controls.js?v=4"></script>
-<script src="js/page-link.js?v=4"></script>
-<script src="js/input.js?v=4"></script>
-<script src="js/simulation.js?v=4"></script>
-<script src="js/leaves.js?v=4"></script>
-<script src="js/fast-paint.js?v=4"></script>
-<script src="js/render.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
-<script src="js/extras.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/title-image.js?v=5"></script>
+<script src="js/util.js?v=5"></script>
+<script src="js/grid.js?v=5"></script>
+<script src="js/title.js?v=5"></script>
+<script src="js/koi.js?v=5"></script>
+<script src="js/lanterns.js?v=5"></script>
+<script src="js/audio.js?v=5"></script>
+<script src="js/state.js?v=5"></script>
+<script src="js/controls.js?v=5"></script>
+<script src="js/page-link.js?v=5"></script>
+<script src="js/input.js?v=5"></script>
+<script src="js/simulation.js?v=5"></script>
+<script src="js/leaves.js?v=5"></script>
+<script src="js/fast-paint.js?v=5"></script>
+<script src="js/render.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
+<script src="js/extras.js?v=5"></script>
 </body>
 </html>

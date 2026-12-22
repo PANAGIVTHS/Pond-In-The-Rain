@@ -684,10 +684,10 @@ footer {
   top: 14px;
   right: 16px;
   display: flex;
-  gap: 8px;
   z-index: 5;
 }
 #ui button {
+  white-space: nowrap;
   background: rgba(8, 20, 26, 0.55);
   color: #bfd3cf;
   border: 1px solid rgba(160, 200, 195, 0.22);
@@ -704,6 +704,64 @@ footer {
 }
 #ui button.off {
   opacity: 0.4;
+}
+#ui i {
+  font-style: normal;
+}
+#bJump {
+  margin-right: 8px;
+}
+/* the settings fold: its width grows from nothing, which pushes "/ jump" to the left */
+#options {
+  display: grid;
+  grid-template-columns: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-columns 0.35s ease, opacity 0.25s ease, visibility 0.35s;
+}
+#options > div {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+#options button {
+  flex: none;
+  margin-right: 8px;
+}
+/* what's off is dimmed, but its box stays solid so it reads over the page */
+#ui.open button {
+  background: rgba(8, 20, 26, 0.9);
+}
+#options button.off {
+  opacity: 1;
+  color: rgba(191, 211, 207, 0.45);
+  border-color: rgba(160, 200, 195, 0.13);
+}
+#ui.open #options {
+  grid-template-columns: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+#bSettings svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  transition: transform 0.45s ease;
+}
+#ui.open #bSettings svg {
+  transform: rotate(90deg);
+}
+#ui.open #bSettings {
+  border-color: rgba(230, 190, 130, 0.6);
+  color: #f0dcb8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #options,
+  #bSettings svg { transition: none; }
 }
 #hint {
   position: fixed;
@@ -1042,6 +1100,9 @@ body.day .lnk, body.day .person a, body.day .back { color: #3a2a18; }
 body.day .chips span { color: #4a4840; border-color: rgba(60, 50, 30, 0.25); }
 body.day .chips span.on { color: #8a4a10; border-color: rgba(160, 90, 30, 0.7); background: rgba(200, 120, 40, 0.1); }
 body.day #ui button { background: rgba(250, 246, 236, 0.75); color: #3a3a32; border-color: rgba(60, 50, 30, 0.25); }
+body.day #ui.open button { background: rgba(250, 246, 236, 0.95); }
+body.day #options button.off { color: rgba(58, 58, 50, 0.45); }
+body.day #ui.open #bSettings { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); }
 body.day #nav { color: #2a241c; }
 body.day #hint { color: #1f1d18; opacity: 0.9 !important; }
 body.day #hint b { color: #7a3c08; }
@@ -1059,14 +1120,13 @@ body.day.plain .plainName { color: #2a241c; }
 .ftag:hover { border-color: #ffcf96; }
 body.day .ftag { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); background: rgba(200, 120, 40, 0.1); }
 
-/* ---- narrow screens: six buttons don't fit, so the least needed one goes, and the
-   pond's own (rain, sound) make room for the name once it shows at the top left ---- */
-@media (max-width: 700px) {
-  #bFill,
-  #nav.on ~ #ui #bRain,
-  #nav.on ~ #ui #bSound { display: none; }
-  #ui { left: 12px; right: 12px; justify-content: flex-end; gap: 5px; }
-  #ui button { padding: 6px; }
+/* ---- narrow screens: open settings need the whole row, so the name steps aside meanwhile ---- */
+@media (max-width: 560px) {
+  #ui { right: 12px; }
+  #ui button { padding: 6px 8px; }
+  #options i { display: none; }
+  #options button, #bJump { margin-right: 5px; }
+  body:has(#ui.open) #nav { opacity: 0; pointer-events: none; }
 }
 
 /* course names in the experience list look like tags but don't filter anything */

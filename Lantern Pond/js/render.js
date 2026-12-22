@@ -187,7 +187,7 @@ function stampKoi(f) {
         const onEye = tt < 0.12 && eyes.some(e => Math.hypot(px - e.x, (py - e.y) * 0.8) < CW * 0.8);
         const fillA = 0.2 * (1 - q * q) * (1 - Math.pow(tt, 1.4) * 0.92) * depthFade;
         const fk = k * (onEye ? 0.38 : 0.72); // the eye cells are a darker shade of the body, not black
-        if (koiFillOn && fillA > 0.02) cellTints.push(i, j, pc[0] * fk, pc[1] * fk, pc[2] * fk, fillA);
+        if (fillA > 0.02) cellTints.push(i, j, pc[0] * fk, pc[1] * fk, pc[2] * fk, fillA);
         if (causticNet[idx] > 0.62 && lam > 0.55) {
           g = "*"; // light glinting off its back
           r += 40;

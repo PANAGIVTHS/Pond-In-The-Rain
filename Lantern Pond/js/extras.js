@@ -161,18 +161,19 @@ try {
   setDay(false);
 }
 
-/* ---- koi fill: the coloured cells behind the fish bodies; on unless the visitor turned it off ---- */
-const btnFill = $("bFill");
-function setFill(on) {
-  koiFillOn = on;
-  btnFill.classList.toggle("off", !on);
-  try {
-    localStorage.setItem("pondFillOff", on ? "" : "1");
-  } catch (e) {}
+/* ---- settings: the gear unfolds read, day, rain and sound beside it ---- */
+const ui = $("ui"), btnSettings = $("bSettings");
+function setSettings(open) {
+  ui.classList.toggle("open", open);
+  btnSettings.setAttribute("aria-expanded", open);
 }
-btnFill.onclick = () => setFill(!koiFillOn);
-try {
-  setFill(!localStorage.getItem("pondFillOff"));
-} catch (e) {
-  setFill(true);
-}
+btnSettings.onclick = () => setSettings(!ui.classList.contains("open"));
+document.addEventListener("pointerdown", e => {
+  if (!ui.contains(e.target)) setSettings(false);
+});
+addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !ui.classList.contains("open") || !pal.hidden) return;
+  setSettings(false);
+  btnSettings.focus();
+  e.stopImmediatePropagation(); // only fold the settings, don't also leave a project page
+}, true);

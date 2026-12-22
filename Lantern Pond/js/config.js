@@ -76,4 +76,3 @@ const CONFIG = {
   },
 };
 let PAL = CONFIG.palettes.night; // the palette in use
-let koiFillOn = true; // colour the cells behind the koi bodies (the ▦ fill button)
