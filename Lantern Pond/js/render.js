@@ -22,7 +22,7 @@ function render() {
   lanternGlow.fill(0);
   koiShadow.fill(0);
   koiDepth.fill(-1);
-  const aspect = CH / CW, scrollRows = Math.floor(scrollPix / CH); // whole rows: see cellCanvas
+  const aspect = CH / CW, scrollRows = gl ? scrollPix / CH : Math.floor(scrollPix / CH); // the 2D canvas drifts by whole rows: see cellCanvas
 
   drawCaustics(aspect, scrollRows);
   drawRipples();
@@ -40,16 +40,20 @@ function render() {
 }
 
 /** the moving net of light on the water: bright where two drifting noise fields meet */
+let rowA = new Float64Array(0); // a row of noise values
 function drawCaustics(aspect, scrollRows) {
+  if (rowA.length !== COLS) rowA = new Float64Array(COLS);
   for (let j = 0; j < ROWS; j++) {
     const y = (j + scrollRows) * aspect * 0.085;
-    for (let i = 0; i < COLS; i++) {
-      const x = i * 0.085;
-      const n1 = noise(x * 0.9 + t * 0.085, y * 1.25 + t * 0.03) + 0.5 * noise(x * 2.1 - t * 0.05, y * 2.4 + t * 0.04);
-      const n2 = noise(x * 1.1 - t * 0.06 + 13.7, y * 1.0 - t * 0.045 + 7.1) + 0.5 * noise(x * 1.9 + t * 0.07 + 3.3, y * 2.2 - t * 0.03 + 9.9);
-      let v = 1 - Math.abs(n1 - n2) * 3.1;
-      v = v < 0 ? 0 : v;
-      causticNet[j * COLS + i] = v * v * v;
+    // the difference of the two fields, each made of a broad and a fine layer
+    rowA.fill(0);
+    noiseRow(rowA, COLS, t * 0.085, 0.085 * 0.9, y * 1.25 + t * 0.03, 1);
+    noiseRow(rowA, COLS, -t * 0.05, 0.085 * 2.1, y * 2.4 + t * 0.04, 0.5);
+    noiseRow(rowA, COLS, -t * 0.06 + 13.7, 0.085 * 1.1, y * 1.0 - t * 0.045 + 7.1, -1);
+    noiseRow(rowA, COLS, t * 0.07 + 3.3, 0.085 * 1.9, y * 2.2 - t * 0.03 + 9.9, -0.5);
+    for (let i = 0, k = j * COLS; i < COLS; i++, k++) {
+      const v = 1 - Math.abs(rowA[i]) * 3.1;
+      causticNet[k] = v < 0 ? 0 : v * v * v;
     }
   }
 }
@@ -246,9 +250,11 @@ function composite(aspect, scrollRows) {
   const fl = flash * flash, warm = mood.warm, moon = mood.moon, P = PAL;
   for (let j = 0; j < ROWS; j++) {
     const y = (j + scrollRows) * aspect;
+    rowA.fill(0);
+    noiseRow(rowA, COLS, t * 0.01, 0.03, y * 0.03, 1); // slow dark/light variation of the water
     for (let i = 0; i < COLS; i++) {
       const k = j * COLS + i;
-      const dn = noise(i * 0.03 + t * 0.01, y * 0.03); // slow dark/light variation of the water
+      const dn = rowA[i];
       const gw = lanternGlow[k], rp = rippleStrength[k], nt = causticNet[k], sh = koiShadow[k];
       let r, g, b, ch;
       if (koiDepth[k] >= 0) {
@@ -277,7 +283,7 @@ function composite(aspect, scrollRows) {
           r += rp * P.ripple[0];
           g += rp * P.ripple[1];
           b += rp * P.ripple[2];
-        } else ch = L > 0.62 ? "~" : L > 0.4 ? "-" : L > 0.2 ? "·" : dn > 0.8 && hash2(i, j + scrollRows) > 0.93 ? "." : " ";
+        } else ch = L > 0.62 ? "~" : L > 0.4 ? "-" : L > 0.2 ? "·" : dn > 0.8 && hash2(i, gl ? j : j + scrollRows) > 0.93 ? "." : " ";
       }
       if (fl > 0.001) {
         r += fl * P.flash[0];
@@ -451,7 +457,7 @@ function drawLanterns() {
 }
 
 /** puts it all on the canvas: background, lantern glows, leaf tints, the characters, then the kanji */
-// ---- the painted cells are kept between frames ----
+// ---- without a graphics card (see fast-paint.js): the painted cells are kept between frames ----
 // Drawing text is the slowest part of a frame, but only about a tenth of the cells change from one frame
 // to the next. So the cells live on a canvas of their own, and only the ones that changed are repainted.
 // Scrolling drifts the water by whole rows. That canvas is a loop of rows, so a drift only moves its starting
@@ -470,8 +476,6 @@ function resetCellCanvas() {
   cellCanvas.height = ROWS * rowPx;
   paintedText = new Uint32Array(N).fill(0xffffffff);
   paintedBack = new Uint32Array(N).fill(0xffffffff);
-  cellBack = new Uint32Array(N);
-  cellUnderGlow = new Uint8Array(N);
 }
 
 /** a cell's character and colour as one number (0 = blank); colours have 5 bits per channel, like rgb() */
@@ -482,10 +486,12 @@ function textKey(k) {
   return ((ch.charCodeAt(0) << 15) | (r << 10) | (g << 5) | b) >>> 0;
 }
 
-function paintCells(glows) {
-  if (cellCanvas.width !== canvas.width || !paintedText || paintedText.length !== N) resetCellCanvas();
-  const D = canvas.width / W, c = cellCtx;
-
+/** every cell's background, and which cells a lantern's glow falls on */
+function prepareCells(glows) {
+  if (!cellBack || cellBack.length !== N) {
+    cellBack = new Uint32Array(N);
+    cellUnderGlow = new Uint8Array(N);
+  }
   // backgrounds: the water (lighter during lightning), then the tints on top of each other
   const f = flash > 0.02 ? flash * 0.12 : 0, bg = PAL.bg;
   cellBack.fill((lerp(bg[0], 150, f) << 16) | (lerp(bg[1], 170, f) << 8) | lerp(bg[2], 190, f));
@@ -502,6 +508,11 @@ function paintCells(glows) {
     const j0 = Math.max(0, ((y - h * 0.6) / CH) | 0), j1 = Math.min(ROWS - 1, ((y + h * 1.6) / CH) | 0);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) cellUnderGlow[j * COLS + i] = 1;
   }
+}
+
+function paintCells() {
+  if (cellCanvas.width !== canvas.width || !paintedText || paintedText.length !== N) resetCellCanvas();
+  const D = canvas.width / W, c = cellCtx;
 
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.font = `${FS * D}px ${FONT}`;
@@ -534,7 +545,14 @@ function paintCells(glows) {
 }
 
 function paint({ glows, kanji }) {
-  paintCells(glows);
+  const scale = canvas.width / W;
+  prepareCells(glows);
+  gatherCells(scale);
+  paintFrost({ glows, kanji });
+  if (gl) {
+    paintWater(scale);
+    ctx.clearRect(0, 0, W, H);
+  } else paintCells();
   for (const [x, y, w, h, a] of glows) {
     ctx.fillStyle = `rgba(255,150,60,${a})`;
     ctx.fillRect(x, y, w, h);
@@ -553,6 +571,11 @@ function paint({ glows, kanji }) {
     ctx.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
     ctx.fillText(cellGlyph[k], (k % COLS) * CW, (((k / COLS) | 0) + 0.5) * CH);
   }
+  if (gl)
+    for (const k of wideCells) {
+      ctx.fillStyle = rgb(cellR[k], cellG[k], cellB[k]);
+      ctx.fillText(cellGlyph[k], (k % COLS) * CW, (((k / COLS) | 0) + 0.5) * CH);
+    }
   let lastStyle = null; // only change fillStyle when the colour changes
 
   // the name, on its own grid, where nothing else has claimed the pond cell under it since drawTitle

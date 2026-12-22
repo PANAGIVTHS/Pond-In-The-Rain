@@ -34,6 +34,27 @@ function noise(x, y) {
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
 
+/** adds gain × noise(x0 + i·dx, y) to out[i] for a whole row: the same numbers as noise(), but the
+    corners of the noise's squares are worked out once per square instead of once per cell */
+function noiseRow(out, count, x0, dx, y, gain) {
+  const yi = Math.floor(y), yf = y - yi, v = yf * yf * (3 - 2 * yf);
+  const edge = xi => {
+    const a = hash2(xi, yi);
+    return a + (hash2(xi, yi + 1) - a) * v;
+  };
+  let square = NaN, left = 0, right = 0;
+  for (let i = 0; i < count; i++) {
+    const x = x0 + i * dx, xi = Math.floor(x);
+    if (xi !== square) {
+      left = xi === square + 1 ? right : edge(xi);
+      right = edge(xi + 1);
+      square = xi;
+    }
+    const xf = x - xi;
+    out[i] += gain * (left + (right - left) * xf * xf * (3 - 2 * xf));
+  }
+}
+
 // ---- glyphs & colour -------------------------------------------------------
 /** the character that best draws a line running at angle phi (screen space, y down) */
 function lineGlyph(phi) {

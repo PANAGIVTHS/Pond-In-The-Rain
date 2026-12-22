@@ -6,7 +6,7 @@
    ============================================================================= */
 
 const canvas = $("c");
-const ctx = canvas.getContext("2d", { alpha: false });
+const ctx = canvas.getContext("2d");
 const FONT = '"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
 
 let W, H;          // viewport size in px
@@ -42,7 +42,8 @@ function resize() {
   SC = FS / 14;
   ctx.font = `${FS}px ${FONT}`;
   CW = ctx.measureText("M").width;
-  CH = Math.round(FS * 1.22 * DPR) / DPR; // a whole number of screen pixels, so painted rows can be reused while scrolling
+  CH = Math.round(FS * 1.22);
+  if (!gl) CH = Math.round(CH * DPR) / DPR; // the 2D canvas reuses painted rows while scrolling: whole screen pixels only
   COLS = Math.ceil(W / CW);
   ROWS = Math.ceil(H / CH);
   N = COLS * ROWS;
@@ -63,6 +64,7 @@ function resize() {
   koiB = new Float32Array(N);
 
   paintedText = null; // repaint every cell at the new size (and once the web fonts arrive)
+  atlasStale = true;
   buildTitle();
   placePads();
   // nav lanterns get new homes in the side margins

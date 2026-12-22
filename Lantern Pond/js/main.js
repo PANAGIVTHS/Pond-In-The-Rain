@@ -2,8 +2,7 @@
    Start-up and the frame loop.
    ============================================================================= */
 
-// If the browser can't keep up, the pond gets lighter in two steps:
-// 1. the cards stop blurring the water behind them, 2. the pond is drawn on every other frame.
+// If the browser can't keep up, the pond is drawn on every other frame.
 // Scrolling is timed on its own: it's the hardest moment, and short, so calm frames would hide it.
 let effort = 0, lastTick = 0, speedScrollY = 0, skipNext = false;
 const calm = { time: 0, frames: 0, enough: 90 }, scrolling = { time: 0, frames: 0, enough: 40 };
@@ -12,12 +11,11 @@ function watchSpeed(now) {
   lastTick = now;
   const s = scrollY !== speedScrollY ? scrolling : calm;
   speedScrollY = scrollY;
-  if (d > 250 || effort > 1) return; // a pause (a background tab), or nothing left to drop
+  if (d > 250 || effort) return; // a pause (a background tab), or nothing left to drop
   s.time += d;
   if (++s.frames < s.enough) return;
   if (s.time / s.frames > 22) {
-    effort++;
-    document.body.classList.add("lite");
+    effort = 1;
   }
   calm.time = calm.frames = scrolling.time = scrolling.frames = 0;
 }
@@ -29,7 +27,7 @@ function frame(now) {
     return;
   }
   watchSpeed(now);
-  skipNext = effort > 1 && !skipNext;
+  skipNext = effort && !skipNext;
   if (skipNext) {
     requestAnimationFrame(frame);
     return;
