@@ -490,6 +490,11 @@ body.proj-view #contact {
 .person a:hover {
   color: #ffb98a;
 }
+.also {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: var(--mist);
+}
 .lnk.inline {
   margin-right: 0;
   font-size: inherit;
@@ -1039,3 +1044,13 @@ body.day.plain .plainName { color: #2a241c; }
 .ftag { font: inherit; font-size: 11px; color: #ffcf96; background: rgba(255, 160, 70, 0.08); border: 1px solid rgba(240, 200, 140, 0.6); padding: 2px 8px; cursor: pointer; }
 .ftag:hover { border-color: #ffcf96; }
 body.day .ftag { color: #8a4a10; border-color: rgba(160, 90, 30, 0.6); background: rgba(200, 120, 40, 0.1); }
+
+/* ---- narrow screens: six buttons don't fit, so the least needed one goes, and the
+   pond's own (rain, sound) make room for the name once it shows at the top left ---- */
+@media (max-width: 700px) {
+  #bFill,
+  #nav.on ~ #ui #bRain,
+  #nav.on ~ #ui #bSound { display: none; }
+  #ui { left: 12px; right: 12px; justify-content: flex-end; gap: 5px; }
+  #ui button { padding: 6px 8px; }
+}

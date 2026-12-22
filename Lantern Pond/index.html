@@ -16,8 +16,8 @@
 <div class="vignette"></div>
 <div id="shade"></div>
 <a id="nav" href="#top">Panagiotis Tsogkas</a>
-<div id="ui"><button id="bRead" title="read without the pond">▤ read</button><button id="bDay" title="day mode">☼ day</button><button id="bFill" title="colour behind the koi">▦ fill</button><button id="bRain">☂ rain</button><button id="bSound">♪ sound</button></div>
-<div id="hint">click the water · <b>right-click</b> or long-press to feed · <b>lanterns</b> are a map · press <b>/</b> to jump</div>
+<div id="ui"><button id="bJump" title="jump to a project, course or section (press /)">/ jump</button><button id="bRead" title="read without the pond">▤ read</button><button id="bDay" title="day mode">☼ day</button><button id="bFill" title="colour behind the koi">▦ fill</button><button id="bRain">☂ rain</button><button id="bSound">♪ sound</button></div>
+<div id="hint">click the water · <b>right-click</b> or long-press to feed · <b>lanterns</b> are a map</div>
 
 <!-- ============================ PAGE CONTENT: edit me ============================
      Each <section> is a part of the page; its id is what the lanterns and links point to.
@@ -52,14 +52,6 @@
             subsystem to DDR, CSRs, interrupts, fault reporting and performance counters. Runs compiled C kernels on a Zynq-7020 and writes the frames it renders straight to HDMI.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>SIMT</span><span>AXI4</span><span>Verilator</span><span>Vivado</span><span>Python</span></div>
           <a class="lnk" href="#project-gpgpu">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="course-ece318"><div class="hk">蔵</div><div class="tag">SYSTEMS · FILESYSTEMS</div><h3>A deduplicating filesystem</h3>
-          <p>A FUSE filesystem that stores each distinct 4 KB block once: SHA-1 content addressing, reference counts, a circular free list with defragmentation, and a persistent directory tree. It ran a Minecraft server.</p>
-          <div class="chips"><span>C</span><span>FUSE</span><span>SHA-1</span><span>Linux</span></div>
-          <a class="lnk" href="#course-ece318">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-cv32e40p"><div class="hk">核</div><div class="tag">HARDWARE · MICROARCHITECTURE</div><h3>Faster CV32E40P by removing forwarding</h3>
-          <p>Removing selected forwarding paths from an open-source RISC-V core to win FPGA timing: 66.8 → 73.2 MHz, about 9% faster on most benchmarks, checked against its cost in stall cycles.</p>
-          <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>Vivado</span><span>timing closure</span></div>
-          <a class="lnk" href="#project-cv32e40p">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a></article>
         <article class="glass proj open" data-open="project-nbody"><img class="clip" src="img/hpc/nbody.webp" alt="" loading="lazy"><div class="hk">速</div><div class="tag">GPU COMPUTING · CUDA</div><h3>CUDA N-body: 2910× faster</h3>
           <p>A galaxy N-body simulator taken from one CPU core to four Tesla K80 GPUs, one measured optimisation at a time: SoA, shared-memory tiling, intrinsics, launch bounds and divergence removal.</p>
           <div class="chips"><span>CUDA</span><span>OpenMP</span><span>multi-GPU</span><span>profiling</span></div>
@@ -68,6 +60,10 @@
           <p>An air-gap covert channel: a user-space program modulates DDR bus activity and an SDR two metres away decodes an AES key from the radio noise.</p>
           <div class="chips"><span>C</span><span>SDR</span><span>GNU Radio</span><span>DDR</span><span>EM side channels</span></div>
           <a class="lnk" href="#project-airgap">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="project-cv32e40p"><div class="hk">核</div><div class="tag">HARDWARE · MICROARCHITECTURE</div><h3>Faster CV32E40P by removing forwarding</h3>
+          <p>Removing selected forwarding paths from an open-source RISC-V core to win FPGA timing: 66.8 → 73.2 MHz, about 9% faster on most benchmarks, checked against its cost in stall cycles.</p>
+          <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>Vivado</span><span>timing closure</span></div>
+          <a class="lnk" href="#project-cv32e40p">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a></article>
         <article class="glass proj open" data-open="project-fpga-hls"><div class="hk">列</div><div class="tag">FPGA · HIGH-LEVEL SYNTHESIS</div><h3>Smith-Waterman on an FPGA</h3>
           <p>Local sequence alignment profiled on x86 and ARM, then rebuilt as an anti-diagonal HLS accelerator for a Zynq board, pipelined down to II = 1.</p>
           <div class="chips"><span>Vitis HLS</span><span>OpenCL / XRT</span><span>C</span><span>Zynq</span></div>
@@ -80,19 +76,12 @@
           <p>Threads without the OS: coroutines on ucontext, a timer-preempted round-robin scheduler, sleep, join, semaphores and deadlock detection, running every earlier concurrency program.</p>
           <div class="chips"><span>C</span><span>ucontext</span><span>signals</span><span>scheduling</span></div>
           <a class="lnk" href="#course-ece321">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-agentsync"><div class="hk">働</div><div class="tag">DEVELOPER TOOLS · DOCKER</div><h3>AgentSync: a coding agent that can't push</h3>
-          <p>Runs a coding agent in a container with its own clones and no credentials. It works on branches; you review, commit and push. With secret detection, an audit command and a build monitor for Vivado.</p>
-          <div class="chips"><span>Python</span><span>Docker</span><span>Git internals</span><span>Linux</span></div>
-          <a class="lnk" href="#project-agentsync">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/AgentSync" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-enchanting"><div class="hk">書</div><div class="tag">GAME MODDING · JAVA</div><h3>Enchanting without the dice</h3>
-          <p>A Fabric mod that replaces Minecraft's random enchanting with a library of real books: extract an enchantment, shelve it, apply it for a fixed price. 85 upgrade recipes and 13 mixins.</p>
-          <div class="chips"><span>Java</span><span>Fabric</span><span>Mixins</span><span>JUnit</span></div>
-          <a class="lnk" href="#project-enchanting">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open" data-open="project-textures"><div class="hk">剣</div><div class="tag">BUILD TOOLING · PYTHON</div><h3>One resource pack, 23 versions</h3>
-          <p>A Python build that turns one set of models into the right Minecraft pack for every release from 1.20.1 to 26.3, and refuses to build what it can't convert faithfully.</p>
-          <div class="chips"><span>Python</span><span>GitHub Actions</span><span>JSON</span></div>
-          <a class="lnk" href="#project-textures">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/TextureGiftos-MultiVersion" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open wide" data-open="course-ece318"><div class="hk">蔵</div><div class="tag">SYSTEMS · FILESYSTEMS</div><h3>A deduplicating filesystem</h3>
+          <p>A FUSE filesystem that stores each distinct 4 KB block once: SHA-1 content addressing, reference counts, a circular free list with defragmentation, and a persistent directory tree. It ran a Minecraft server.</p>
+          <div class="chips"><span>C</span><span>FUSE</span><span>SHA-1</span><span>Linux</span></div>
+          <a class="lnk" href="#course-ece318">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a></article>
       </div>
+      <p class="also">also built: <a class="lnk inline" href="#project-agentsync">AgentSync</a>, a container that lets a coding agent work on my repos without being able to push</p>
     </section>
 
     <!-- ============ project page: GPGPU (shown at #project-gpgpu) ============ -->
@@ -258,7 +247,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece318">next: the filesystem →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-nbody">next: CUDA N-body →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -316,7 +305,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design/blob/main/docs/reports/ece494-cv32e40p-forwarding-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-nbody">next: CUDA N-body →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE494-Microprocessor-Design/blob/main/docs/reports/ece494-cv32e40p-forwarding-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-fpga-hls">next: Smith-Waterman →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -423,7 +412,7 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-fpga-hls">next: Smith-Waterman →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE455-Hardware-Security/blob/main/docs/reports/ece455-hardware-security-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -541,110 +530,18 @@
         <p>AgentSync is the second attempt. <a class="lnk inline" href="https://github.com/PANAGIVTHS/HermesSync" target="_blank" rel="noopener">HermesSync</a>, a month earlier, did the same for a
           different agent by copying project files back and forth and tracking them in a separate private git database. AgentSync kept the part that worked, taking the agent's changes in
           as your own commit, and gave the agent real branches instead.</p>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/AgentSync" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-enchanting">next: Enchanting Overhaul →</a><a class="lnk" href="#projects">← back to all work</a>
-      </div>
-    </section>
-
-    <!-- ============ project page: Enchanting Overhaul (shown at #project-enchanting) ============ -->
-    <section id="project-enchanting" class="projectPage" hidden>
-      <a class="back" href="#projects">← all work</a>
-      <div class="shead"><span class="kj">書</span>enchanting overhaul</div>
-      <div class="glass">
-        <div class="tag">GAME MODDING · JAVA · FABRIC · 2026</div>
-        <h2>Enchanting without the dice</h2>
-        <p>Vanilla Minecraft enchanting is a slot machine. This Fabric mod replaces it with a library: find an enchantment once, store it as a book on a shelf, and you can
-          apply it again for a fixed, visible price. Three new workstations cover the whole loop, and the vanilla shortcuts around it are closed.</p>
-        <div class="chips"><span>Java 25</span><span>Fabric</span><span>Mixins</span><span>JUnit</span><span>Gradle</span><span>Python</span></div>
-        <div class="stats">
-          <div><b>41</b><span>enchantments in the catalogue</span></div>
-          <div><b>85</b><span>upgrade recipes, one per natural level</span></div>
-          <div><b>13</b><span>mixins into vanilla code</span></div>
-          <div><b>2,462</b><span>JUnit cases in the 0.3.4 build</span></div>
-        </div>
-
-        <h3>The loop</h3>
-<pre>  found gear ──► extractor ──► book on a shelf ──► replicator ──► your gear
-                                  ▲       │
-                                  └─ combiner ◄┘   two equal books + materials
-                                                   = one book, a level higher</pre>
-        <ul>
-          <li><b>Extractor:</b> moves one chosen enchantment into a blank book and leaves the rest of the item intact; curses have to come off first</li>
-          <li><b>Replicator:</b> applies any enchantment your library knows, for XP, lapis and a catalyst; upgrading pays only the difference</li>
-          <li><b>Combiner:</b> turns two equal books and a recipe's materials into the next level, never past the vanilla maximum</li>
-        </ul>
-
-        <h3>Knowledge is physical</h3>
-        <p>There is no hidden research state. The Replicator scans the chiseled bookshelves within five blocks and knows exactly what is on them: take the last book away and the
-          knowledge goes with it. Players looking at the same workstation share one scan per server tick, but every confirmed action <span class="em">scans the shelves again</span> before any payment is
-          taken, so an out-of-date screen can't be used to cheat.</p>
-
-        <h3>Closing the back doors</h3>
-        <p>A fixed economy only works if nothing undercuts it. Enchanting tables no longer roll, anvils repair and rename but don't merge enchantments, and villagers no longer sell the
-          strongest books, including offers saved before the mod was installed. An audit script went through 15,876 ordered pairs of enchantments and found two that would refund more XP at the grindstone
-          than they cost to apply; only those two are capped.</p>
-
-        <h3>Testing</h3>
-        <p>The rules (costs, recipes, library knowledge, trade filtering) are kept apart from Minecraft's classes, so they can be tested without starting the game. Further checks compare each mixin's
-          target with the game's bytecode and inspect the finished JAR. It is still a development build: live multiplayer behaviour has to be tested by playing.</p>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-textures">next: TextureGiftos →</a><a class="lnk" href="#projects">← back to all work</a>
-      </div>
-    </section>
-
-    <!-- ============ project page: TextureGiftos (shown at #project-textures) ============ -->
-    <section id="project-textures" class="projectPage" hidden>
-      <a class="back" href="#projects">← all work</a>
-      <div class="shead"><span class="kj">剣</span>texturegiftos</div>
-      <div class="glass">
-        <div class="tag">BUILD TOOLING · PYTHON · 2026</div>
-        <h2>One resource pack, 23 Minecraft versions</h2>
-        <p>TextureGiftos gives renamed Minecraft items custom 3D models. The models are the easy part to keep: the game has changed how a resource pack selects them several times, so one pack
-          cannot serve every release. Instead of a branch per version, there is <span class="em">one source</span> and a Python build that writes the right pack for each release from 1.20.1 to 26.3.</p>
-        <div class="chips"><span>Python</span><span>GitHub Actions</span><span>JSON</span><span>Blockbench</span><span>Minecraft</span></div>
-        <div class="stats">
-          <div><b>23</b><span>game versions from one source</span></div>
-          <div><b>15</b><span>different pack formats</span></div>
-          <div><b>3</b><span>ways of selecting a model</span></div>
-          <div><b>0</b><span>third-party dependencies</span></div>
-        </div>
-
-        <h3>What changes between versions</h3>
-        <table>
-          <tr><th>versions</th><th>item models</th><th>choosing by name</th></tr>
-          <tr><td>1.20.1 – 1.21.3</td><td>overrides inside the model</td><td>needs a client mod</td></tr>
-          <tr><td>1.21.4</td><td>separate item definitions</td><td>not available, numeric ID only</td></tr>
-          <tr><td>1.21.5 – 26.3</td><td>separate item definitions</td><td>built into the game</td></tr>
-        </table>
-
-        <h3>Convert or refuse</h3>
-        <p>The build works on a copy in memory and never edits the source. It translates old overrides into the new selectors, rewrites shading and texture references for the target version, and removes duplicate
-          cases that would make the game reject a whole file. When something has no faithful equivalent, it <span class="em">stops with an error</span> instead of quietly dropping part of a model.</p>
-
-        <h3>Checked on every push</h3>
-        <ul>
-          <li>a validator follows every model and texture reference, and checks the animation metadata</li>
-          <li>GitHub Actions rebuilds and tests every release, then fails if the committed packs no longer match the source</li>
-          <li>a second tool builds one-off packs that give the same models to items from other mods</li>
-        </ul>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/TextureGiftos-MultiVersion" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/AgentSync" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
     <section id="coursework">
       <div class="shead"><span class="kj">学</span>coursework</div>
       <div class="glass">
-        <p>Course projects from the Electrical and Computer Engineering program at the University of Thessaly. The larger ones have their own page under selected work.</p>
+        <p>More course projects from the Electrical and Computer Engineering program at the University of Thessaly, beyond the ones under selected work.</p>
         <div class="courses">
-          <a class="course" href="#project-gpgpu"><span class="code">ECE338</span><b>Parallel Computer Architecture</b><span>a SIMT GPGPU in SystemVerilog</span></a>
-          <a class="course" href="#project-cv32e40p"><span class="code">ECE494</span><b>Microprocessor Design</b><span>CV32E40P forwarding and FPGA timing</span></a>
-          <a class="course" href="#project-nbody"><span class="code">ECE415</span><b>High-Performance Computing</b><span>CPU tuning, OpenMP, CUDA, multi-GPU N-body</span></a>
-          <a class="course" href="#project-airgap"><span class="code">ECE455</span><b>Hardware Security</b><span>DDR electromagnetic covert channel</span></a>
-          <a class="course" href="#project-fpga-hls"><span class="code">ECE340</span><b>Embedded Systems</b><span>FP adder RTL, Zynq + AXI IP, HLS accelerator</span></a>
           <a class="course" href="#course-ece333"><span class="code">ECE333</span><b>Digital Systems Lab</b><span>FPGA drivers: 7-segment, UART, VGA, SPI accelerometer</span></a>
           <a class="course" href="#course-ece219"><span class="code">ECE219</span><b>Computer Organization</b><span>MIPS, a pipelined CPU in Verilog, caches</span></a>
           <a class="course" href="#course-ece216"><span class="code">ECE216</span><b>Algorithms</b><span>splitting graphs by edge betweenness, in Java and Python</span></a>
-          <a class="course" href="#course-ece433"><span class="code">ECE433</span><b>Computer Graphics</b><span>rasterisation, clipping, an OpenGL 3D house</span></a>
-          <a class="course" href="#course-ece318"><span class="code">ECE318</span><b>Operating Systems</b><span>kernel modules, scheduling, a deduplicating FUSE filesystem</span></a>
-          <a class="course" href="#course-ece321"><span class="code">ECE321</span><b>Concurrent Programming</b><span>semaphores, monitors, a user-level thread runtime</span></a>
         </div>
       </div>
     </section>
@@ -886,7 +783,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems/blob/main/docs/reports/project-3-deduplicating-fuse-filesystem.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems/blob/main/docs/reports/project-3-deduplicating-fuse-filesystem.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#project-agentsync">next: AgentSync →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -945,7 +842,7 @@
               <a href="https://github.com/Tvangos" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming/blob/main/docs/presentations/project-4-user-level-threads.pdf" target="_blank" rel="noopener">slides (pdf) →</a><a class="lnk next" href="#project-agentsync">next: AgentSync →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming/blob/main/docs/presentations/project-4-user-level-threads.pdf" target="_blank" rel="noopener">slides (pdf) →</a><a class="lnk next" href="#course-ece318">next: the filesystem →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -997,7 +894,7 @@
       <div class="glass"><div class="cols">
         <div><div class="tag">HARDWARE</div><ul><li>SystemVerilog · Verilog</li><li>RISC-V microarchitecture</li><li>AXI4 / AXI4-Lite</li><li>Vivado · Vitis · Vitis HLS</li><li>Verilator · Icarus</li><li>timing closure on FPGAs</li></ul></div>
         <div><div class="tag">PARALLEL &amp; GPU</div><ul><li>CUDA · multi-GPU</li><li>OpenMP · pthreads</li><li>profiling (perf, Nsight, Advisor)</li><li>memory-hierarchy tuning</li></ul></div>
-        <div><div class="tag">SOFTWARE</div><ul><li>C · C++ · Python · Java</li><li>Linux · kernel modules · FUSE</li><li>OpenGL</li><li>GNU Radio · SDR</li><li>Docker · GitHub Actions</li></ul></div>
+        <div><div class="tag">SOFTWARE</div><ul><li>C · C++ · Python · Java</li><li>Linux · kernel modules · FUSE</li><li>OpenGL</li><li>GNU Radio · SDR</li><li>Docker</li></ul></div>
       </div></div>
     </section>
 

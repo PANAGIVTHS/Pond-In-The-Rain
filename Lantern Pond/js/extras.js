@@ -81,6 +81,7 @@ function openPalette() {
   drawPalette();
   palIn.focus();
 }
+$("bJump").onclick = openPalette;
 function closePalette() {
   pal.hidden = true;
 }
