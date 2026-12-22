@@ -56,11 +56,13 @@ $("filterClear").onclick = () => {
 };
 
 /* ---- keyboard: / to jump anywhere, ← → between projects, esc to go back ---- */
+const listOf = p => p.querySelector("a.back").hash.slice(1); // the list a page belongs to: "projects" or "coursework"
+const nextOf = p => p.querySelector("a.next").hash.slice(1); // the arrow keys follow the page's own "next" link
 const JUMPS = [
   ...["about", "projects", "coursework", "experience", "tools", "contact"]
     .filter(id => $(id))
     .map(id => ({ id, kind: "section", label: id === "projects" ? "selected work" : id })),
-  ...projectPages.map(p => ({ id: p.id, kind: p.id.startsWith("course-") ? "course" : "project", label: p.querySelector("h2").textContent })),
+  ...projectPages.map(p => ({ id: p.id, kind: listOf(p) === "coursework" ? "course" : "project", label: p.querySelector("h2").textContent })),
 ];
 const pal = $("palette"), palIn = $("palIn"), palList = $("palList");
 let palItems = [], palSel = 0;
@@ -117,10 +119,9 @@ addEventListener("keydown", e => {
   }
   const cur = projectPages.find(p => !p.hidden);
   if (!cur || !inProjectView()) return;
-  const same = projectPages.filter(p => p.id.split("-")[0] === cur.id.split("-")[0]), k = same.indexOf(cur);
-  if (e.key === "ArrowRight") location.hash = same[(k + 1) % same.length].id;
-  else if (e.key === "ArrowLeft") location.hash = same[(k - 1 + same.length) % same.length].id;
-  else if (e.key === "Escape") location.hash = cur.id.startsWith("course-") ? "coursework" : "projects";
+  if (e.key === "ArrowRight") location.hash = nextOf(cur);
+  else if (e.key === "ArrowLeft") location.hash = projectPages.find(p => nextOf(p) === cur.id).id;
+  else if (e.key === "Escape") location.hash = listOf(cur);
 });
 
 /* ---- day mode: a paper page, always read without the pond ----------------- */

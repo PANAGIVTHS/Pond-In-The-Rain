@@ -52,6 +52,10 @@
             subsystem to DDR, CSRs, interrupts, fault reporting and performance counters. Runs compiled C kernels on a Zynq-7020 and writes the frames it renders straight to HDMI.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>SIMT</span><span>AXI4</span><span>Verilator</span><span>Vivado</span><span>Python</span></div>
           <a class="lnk" href="#project-gpgpu">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="course-ece318"><div class="hk">蔵</div><div class="tag">SYSTEMS · FILESYSTEMS</div><h3>A deduplicating filesystem</h3>
+          <p>A FUSE filesystem that stores each distinct 4 KB block once: SHA-1 content addressing, reference counts, a circular free list with defragmentation, and a persistent directory tree. It ran a Minecraft server.</p>
+          <div class="chips"><span>C</span><span>FUSE</span><span>SHA-1</span><span>Linux</span></div>
+          <a class="lnk" href="#course-ece318">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a></article>
         <article class="glass proj open" data-open="project-cv32e40p"><div class="hk">核</div><div class="tag">HARDWARE · MICROARCHITECTURE</div><h3>Faster CV32E40P by removing forwarding</h3>
           <p>Removing selected forwarding paths from an open-source RISC-V core to win FPGA timing: 66.8 → 73.2 MHz, about 9% faster on most benchmarks, checked against its cost in stall cycles.</p>
           <div class="chips"><span>SystemVerilog</span><span>RISC-V</span><span>Vivado</span><span>timing closure</span></div>
@@ -68,10 +72,26 @@
           <p>Local sequence alignment profiled on x86 and ARM, then rebuilt as an anti-diagonal HLS accelerator for a Zynq board, pipelined down to II = 1.</p>
           <div class="chips"><span>Vitis HLS</span><span>OpenCL / XRT</span><span>C</span><span>Zynq</span></div>
           <a class="lnk" href="#project-fpga-hls">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems" target="_blank" rel="noopener">code →</a></article>
-        <article class="glass proj open wide" data-open="project-pond"><div class="hk">池</div><div class="tag">SOFTWARE</div><h3>This Pond</h3>
-          <p>The text-mode renderer behind this site: koi built from spine chains, caustics from drifting noise, procedural rain audio.</p>
-          <div class="chips"><span>JavaScript</span><span>Canvas</span><span>WebAudio</span></div>
-          <a class="lnk" href="#project-pond">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/Pond-In-The-Rain" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="course-ece433"><div class="hk">家</div><div class="tag">GRAPHICS · OPENGL</div><h3>Visiting a 3D house</h3>
+          <p>An explorable OpenGL house that grew into a rendering framework: hierarchical objects, display lists, sorted transparency, a day/night cycle, dynamic lights and NURBS terrain.</p>
+          <div class="chips"><span>C++</span><span>OpenGL</span><span>lighting</span><span>NURBS</span></div>
+          <a class="lnk" href="#course-ece433">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="course-ece321"><div class="hk">糸</div><div class="tag">SYSTEMS · CONCURRENCY</div><h3>A user-level thread runtime</h3>
+          <p>Threads without the OS: coroutines on ucontext, a timer-preempted round-robin scheduler, sleep, join, semaphores and deadlock detection, running every earlier concurrency program.</p>
+          <div class="chips"><span>C</span><span>ucontext</span><span>signals</span><span>scheduling</span></div>
+          <a class="lnk" href="#course-ece321">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="project-agentsync"><div class="hk">働</div><div class="tag">DEVELOPER TOOLS · DOCKER</div><h3>AgentSync: a coding agent that can't push</h3>
+          <p>Runs a coding agent in a container with its own clones and no credentials. It works on branches; you review, commit and push. With secret detection, an audit command and a build monitor for Vivado.</p>
+          <div class="chips"><span>Python</span><span>Docker</span><span>Git internals</span><span>Linux</span></div>
+          <a class="lnk" href="#project-agentsync">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/AgentSync" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="project-enchanting"><div class="hk">書</div><div class="tag">GAME MODDING · JAVA</div><h3>Enchanting without the dice</h3>
+          <p>A Fabric mod that replaces Minecraft's random enchanting with a library of real books: extract an enchantment, shelve it, apply it for a fixed price. 85 upgrade recipes and 13 mixins.</p>
+          <div class="chips"><span>Java</span><span>Fabric</span><span>Mixins</span><span>JUnit</span></div>
+          <a class="lnk" href="#project-enchanting">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a></article>
+        <article class="glass proj open" data-open="project-textures"><div class="hk">剣</div><div class="tag">BUILD TOOLING · PYTHON</div><h3>One resource pack, 23 versions</h3>
+          <p>A Python build that turns one set of models into the right Minecraft pack for every release from 1.20.1 to 26.3, and refuses to build what it can't convert faithfully.</p>
+          <div class="chips"><span>Python</span><span>GitHub Actions</span><span>JSON</span></div>
+          <a class="lnk" href="#project-textures">read more →</a><a class="lnk" href="https://github.com/PANAGIVTHS/TextureGiftos-MultiVersion" target="_blank" rel="noopener">code →</a></article>
       </div>
     </section>
 
@@ -238,7 +258,7 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece318">next: the filesystem →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -449,69 +469,163 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems/blob/main/docs/reports/lab-3-local-sequence-alignment-fpga-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#project-pond">next: this pond →</a><a class="lnk" href="#projects">← back to all work</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE340-Embedded-Systems/blob/main/docs/reports/lab-3-local-sequence-alignment-fpga-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#course-ece433">next: the 3D house →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
-    <!-- ============ project page: This Pond (shown at #project-pond) ============ -->
-    <section id="project-pond" class="projectPage" hidden>
+    <!-- ============ project page: AgentSync (shown at #project-agentsync) ============ -->
+    <section id="project-agentsync" class="projectPage" hidden>
       <a class="back" href="#projects">← all work</a>
-      <div class="shead"><span class="kj">池</span>this pond</div>
+      <div class="shead"><span class="kj">働</span>agentsync</div>
       <div class="glass">
-        <div class="tag">SOFTWARE · INTERACTIVE · 2026</div>
-        <h2>This Pond</h2>
-        <p>The background of this site is a small, living koi pond drawn entirely out of text characters. Koi swim, rain falls,
-          lanterns drift and autumn leaves fall, and the pond reacts to you and to the page on top of it. There are no images, sprites,
-          libraries or sound files: everything is computed in about 660 lines of plain JavaScript and painted onto one canvas, sixty times a second.</p>
-        <div class="chips"><span>JavaScript</span><span>Canvas 2D</span><span>Web Audio</span><span>no libraries</span><span>~660 lines</span><span>60 fps</span></div>
+        <div class="tag">DEVELOPER TOOLS · PYTHON · DOCKER · 2026</div>
+        <h2>AgentSync: a coding agent that can't push</h2>
+        <p>A coding agent is most useful when it can run commands freely, and that is exactly when you don't want it near your credentials. AgentSync puts Claude Code in one
+          Docker container with its own clones of your repositories. It works on <code>agent/&lt;task&gt;</code> branches; you review the changes in your editor, commit them as
+          your own and push from your own account.</p>
+        <div class="chips"><span>Python</span><span>Docker</span><span>Git internals</span><span>Linux</span><span>Rich</span></div>
+        <div class="stats">
+          <div><b>0</b><span>git credentials inside the container</span></div>
+          <div><b>3</b><span>structural barriers against a push</span></div>
+          <div><b>111</b><span>automated tests</span></div>
+          <div><b>≈ 850</b><span>tokens of standing instructions per session</span></div>
+        </div>
 
-        <h3>How it's drawn</h3>
-        <p>The screen is treated as a grid of character cells, like a terminal. Every frame the pond is built into a few layers, one value per cell:
-          the water's light, ripple rings, lantern glow, the koi, the leaves and the title. Then each cell gets one character and one colour.
-          Shapes are never stored as pictures; they're described by maths and "sampled" into cells, so the whole scene can move and resize freely.</p>
-<pre>  pond state            per-cell layers            one canvas
-  koi, ripples,   ──►   glyph + colour      ──►   one character
-  light, leaves         for every cell            per cell</pre>
-        <p>The shimmering light on the water comes from two slowly drifting noise fields: where their values meet, light gathers into a moving net of
-          <code>· - ~</code>. Ripples are rings drawn with whichever of <code>- \ | /</code> follows the ring's curve at that point, which is why they look round even though they're made of text.</p>
+        <h3>How work moves</h3>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 250" role="img" aria-label="Commits go from your repository to a read-only mirror, then to the agent's clone; the agent's branches come back by fetch and are staged for review">
+            <defs><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dgA"/></marker></defs>
+            <rect class="dgB" x="10" y="50" width="180" height="90" rx="6"/>
+            <text class="dgT" x="100" y="78" text-anchor="middle">your repository</text>
+            <text class="dgS" x="100" y="100" text-anchor="middle">review, commit, push</text>
+            <text class="dgS" x="100" y="118" text-anchor="middle">from your account</text>
+            <rect class="dgB" x="285" y="50" width="150" height="90" rx="6"/>
+            <text class="dgT" x="360" y="78" text-anchor="middle">bare mirror</text>
+            <text class="dgS" x="360" y="100" text-anchor="middle">committed history only</text>
+            <text class="dgS" x="360" y="118" text-anchor="middle">mounted read-only</text>
+            <rect class="dgG" x="520" y="10" width="230" height="175" rx="8"/>
+            <text class="dgT" x="635" y="33" text-anchor="middle">container</text>
+            <rect class="dgH" x="535" y="50" width="200" height="60" rx="5"/>
+            <text class="dgT" x="635" y="76" text-anchor="middle">the agent's clone</text>
+            <text class="dgS" x="635" y="96" text-anchor="middle">agent/&lt;task&gt; branches</text>
+            <rect class="dgB" x="535" y="122" width="95" height="50" rx="5"/>
+            <text class="dgT" x="582" y="144" text-anchor="middle">/vault</text><text class="dgC" x="582" y="161" text-anchor="middle">memory</text>
+            <rect class="dgB" x="640" y="122" width="95" height="50" rx="5"/>
+            <text class="dgT" x="687" y="144" text-anchor="middle">/tools</text><text class="dgC" x="687" y="161" text-anchor="middle">programs</text>
+            <path class="dgL" d="M190 80H285" marker-end="url(#ahs)"/><text class="dgC" x="237" y="72" text-anchor="middle">on commit</text>
+            <path class="dgL" d="M435 80H535" marker-end="url(#ahs)"/><text class="dgC" x="477" y="72" text-anchor="middle">fetch</text>
+            <path class="dgL" d="M635 185V215H100V140" marker-end="url(#ahs)"/>
+            <text class="dgC" x="367" y="235" text-anchor="middle">you fetch agent/* branches; merging stages the changes and leaves the commit to you</text>
+          </svg>
+          <figcaption>The agent only ever reads your side. Its work comes back when you fetch it.</figcaption>
+        </figure>
 
-        <h3>The koi</h3>
-        <p>Each koi is a chain of eleven points: the head swims, and the body follows the path the head took, so it bends naturally through turns.
-          For every cell near a koi, the code finds the closest point on that spine, works out how far across the body the cell is, and shades it as if
-          lit from the upper left, choosing a denser character for shadow and a lighter one for light (<code>@%#&8o*+:</code>).
-          Nine real koi varieties (kohaku, tancho, showa, asagi and others) are just colour rules over the body, and eyes, a forked tail and pectoral fins are added on top.</p>
-        <p>Their behaviour is a few simple rules working together:</p>
+        <h3>Safety by structure, not by instruction</h3>
+        <p>Telling an agent not to push is a request. Here a push has nowhere to go: the mirror is mounted <span class="em">read-only</span>, the container holds
+          <span class="em">no credentials</span>, and its git configuration rewrites every push address to an invalid one. A hook also catches <code>git push</code> before it runs, even
+          inside <code>bash -c</code> or behind <code>sudo</code> and <code>timeout</code>, but only to save a wasted turn.</p>
         <ul>
-          <li>each koi has its own <span class="em">home patch</span> and meanders around it, mostly forward, so the pond fills evenly</li>
-          <li>a koi can't turn tighter than its body can follow, so it never folds into itself</li>
-          <li>they keep their distance from each other's bodies, and now and then two swim side by side for a while</li>
-          <li>they flee from clicks, race for food, look at a lantern you light up, and keep out from under the name at the top</li>
-          <li>a koi will occasionally nudge a lantern that drifted behind the page back out to the side</li>
+          <li><b>secrets stay out:</b> files such as <code>.env</code> and private keys are found by name before sharing, and ordinary files that seem to contain a key are flagged</li>
+          <li><b>checkup:</b> <code>agent checkup</code> audits what the agent did, from its settings and git safety to the commands it ran, without running anything from its folders</li>
+          <li><b>tools with a manifest:</b> programs the agent installs are recorded with their source, version and checksum, and survive rebuilds</li>
         </ul>
 
-        <h3>Weather, leaves and sound</h3>
-        <p>Rain drops make small ripples and streaks; lightning flickers the whole scene and the card borders, followed by thunder a moment later.
-          It's always autumn: long olive leaves land, drift to the sides, then darken and sink.
-          All the sound is synthesised live in the browser: rain is filtered pink noise, the drips and the lantern bell are tuned oscillators, and thunder is
-          a burst of noise shaped into a crack and a long roll.</p>
+        <h3>Spending fewer tokens</h3>
+        <ul>
+          <li><b>quiet builds:</b> a wrapper keeps the full log on disk and shows only the status, first distinct errors and the tail, so a 50,000-line simulation log costs about 40 lines</li>
+          <li><b>memory by keyword:</b> lessons are short tagged notes in an Obsidian vault; a hook suggests up to three when a prompt really matches</li>
+          <li><b>commands without the agent:</b> <code>agent vivado</code> follows FPGA builds with progress and an ETA, <code>agent top</code> shows what the container is doing, and <code>agent board</code> is a kanban board derived from the branches themselves</li>
+        </ul>
 
-        <h3>The pond and the page</h3>
-        <p>The pond isn't just behind the page; the two talk to each other. Scrolling drifts the pond and stirs the water; each section has its own light
-          and rain; a koi swimming under a card tints its border in that koi's colour; lanterns warm the cards they float near, raindrops slide down the glass,
-          and the lanterns double as a map of the site.</p>
+        <h3>Where it came from</h3>
+        <p>AgentSync is the second attempt. <a class="lnk inline" href="https://github.com/PANAGIVTHS/HermesSync" target="_blank" rel="noopener">HermesSync</a>, a month earlier, did the same for a
+          different agent by copying project files back and forth and tracking them in a separate private git database. AgentSync kept the part that worked, taking the agent's changes in
+          as your own commit, and gave the agent real branches instead.</p>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/AgentSync" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-enchanting">next: Enchanting Overhaul →</a><a class="lnk" href="#projects">← back to all work</a>
+      </div>
+    </section>
 
-        <h3>What was hard</h3>
-        <p><span class="em">Making koi move like fish.</span> Early versions folded into themselves, slid sideways in rigid U-shapes, or circled forever around a
-          point they could never reach. Each fix came from finding the real cause rather than adding another rule: letting the body follow the head's path,
-          and limiting how tightly a koi can turn based on its own length.</p>
-        <p><span class="em">Stopping them from piling up.</span> Watching wasn't enough to tell whether a change helped, so I built a test that fast-forwards
-          fifteen minutes of pond time and counts overlaps and clumps. It showed that clever avoidance rules barely mattered; what mattered was how much open water
-          there is, where the koi start, and keeping their home patches out from under the title.</p>
-        <p><span class="em">A readable name made of text.</span> Thin, elegant letters fall apart when they're turned into character cells. The name is now
-          pre-rendered once and sampled into a classic ASCII density ramp, so it looks the same on every device.</p>
+    <!-- ============ project page: Enchanting Overhaul (shown at #project-enchanting) ============ -->
+    <section id="project-enchanting" class="projectPage" hidden>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">書</span>enchanting overhaul</div>
+      <div class="glass">
+        <div class="tag">GAME MODDING · JAVA · FABRIC · 2026</div>
+        <h2>Enchanting without the dice</h2>
+        <p>Vanilla Minecraft enchanting is a slot machine. This Fabric mod replaces it with a library: find an enchantment once, store it as a book on a shelf, and you can
+          apply it again for a fixed, visible price. Three new workstations cover the whole loop, and the vanilla shortcuts around it are closed.</p>
+        <div class="chips"><span>Java 25</span><span>Fabric</span><span>Mixins</span><span>JUnit</span><span>Gradle</span><span>Python</span></div>
+        <div class="stats">
+          <div><b>41</b><span>enchantments in the catalogue</span></div>
+          <div><b>85</b><span>upgrade recipes, one per natural level</span></div>
+          <div><b>13</b><span>mixins into vanilla code</span></div>
+          <div><b>2,462</b><span>JUnit cases in the 0.3.4 build</span></div>
+        </div>
 
-        <div class="chips" style="margin-top:22px"><span>procedural animation</span><span>simulation</span><span>generative art</span><span>sound synthesis</span></div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/Pond-In-The-Rain" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
+        <h3>The loop</h3>
+<pre>  found gear ──► extractor ──► book on a shelf ──► replicator ──► your gear
+                                  ▲       │
+                                  └─ combiner ◄┘   two equal books + materials
+                                                   = one book, a level higher</pre>
+        <ul>
+          <li><b>Extractor:</b> moves one chosen enchantment into a blank book and leaves the rest of the item intact; curses have to come off first</li>
+          <li><b>Replicator:</b> applies any enchantment your library knows, for XP, lapis and a catalyst; upgrading pays only the difference</li>
+          <li><b>Combiner:</b> turns two equal books and a recipe's materials into the next level, never past the vanilla maximum</li>
+        </ul>
+
+        <h3>Knowledge is physical</h3>
+        <p>There is no hidden research state. The Replicator scans the chiseled bookshelves within five blocks and knows exactly what is on them: take the last book away and the
+          knowledge goes with it. Players looking at the same workstation share one scan per server tick, but every confirmed action <span class="em">scans the shelves again</span> before any payment is
+          taken, so an out-of-date screen can't be used to cheat.</p>
+
+        <h3>Closing the back doors</h3>
+        <p>A fixed economy only works if nothing undercuts it. Enchanting tables no longer roll, anvils repair and rename but don't merge enchantments, and villagers no longer sell the
+          strongest books, including offers saved before the mod was installed. An audit script went through 15,876 ordered pairs of enchantments and found two that would refund more XP at the grindstone
+          than they cost to apply; only those two are capped.</p>
+
+        <h3>Testing</h3>
+        <p>The rules (costs, recipes, library knowledge, trade filtering) are kept apart from Minecraft's classes, so they can be tested without starting the game. Further checks compare each mixin's
+          target with the game's bytecode and inspect the finished JAR. It is still a development build: live multiplayer behaviour has to be tested by playing.</p>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/EnchantingOverhaul" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-textures">next: TextureGiftos →</a><a class="lnk" href="#projects">← back to all work</a>
+      </div>
+    </section>
+
+    <!-- ============ project page: TextureGiftos (shown at #project-textures) ============ -->
+    <section id="project-textures" class="projectPage" hidden>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">剣</span>texturegiftos</div>
+      <div class="glass">
+        <div class="tag">BUILD TOOLING · PYTHON · 2026</div>
+        <h2>One resource pack, 23 Minecraft versions</h2>
+        <p>TextureGiftos gives renamed Minecraft items custom 3D models. The models are the easy part to keep: the game has changed how a resource pack selects them several times, so one pack
+          cannot serve every release. Instead of a branch per version, there is <span class="em">one source</span> and a Python build that writes the right pack for each release from 1.20.1 to 26.3.</p>
+        <div class="chips"><span>Python</span><span>GitHub Actions</span><span>JSON</span><span>Blockbench</span><span>Minecraft</span></div>
+        <div class="stats">
+          <div><b>23</b><span>game versions from one source</span></div>
+          <div><b>15</b><span>different pack formats</span></div>
+          <div><b>3</b><span>ways of selecting a model</span></div>
+          <div><b>0</b><span>third-party dependencies</span></div>
+        </div>
+
+        <h3>What changes between versions</h3>
+        <table>
+          <tr><th>versions</th><th>item models</th><th>choosing by name</th></tr>
+          <tr><td>1.20.1 – 1.21.3</td><td>overrides inside the model</td><td>needs a client mod</td></tr>
+          <tr><td>1.21.4</td><td>separate item definitions</td><td>not available, numeric ID only</td></tr>
+          <tr><td>1.21.5 – 26.3</td><td>separate item definitions</td><td>built into the game</td></tr>
+        </table>
+
+        <h3>Convert or refuse</h3>
+        <p>The build works on a copy in memory and never edits the source. It translates old overrides into the new selectors, rewrites shading and texture references for the target version, and removes duplicate
+          cases that would make the game reject a whole file. When something has no faithful equivalent, it <span class="em">stops with an error</span> instead of quietly dropping part of a model.</p>
+
+        <h3>Checked on every push</h3>
+        <ul>
+          <li>a validator follows every model and texture reference, and checks the animation metadata</li>
+          <li>GitHub Actions rebuilds and tests every release, then fails if the committed packs no longer match the source</li>
+          <li>a second tool builds one-off packs that give the same models to items from other mods</li>
+        </ul>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/TextureGiftos-MultiVersion" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#project-gpgpu">next: GPGPU →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -526,7 +640,8 @@
           <a class="course" href="#project-airgap"><span class="code">ECE455</span><b>Hardware Security</b><span>DDR electromagnetic covert channel</span></a>
           <a class="course" href="#project-fpga-hls"><span class="code">ECE340</span><b>Embedded Systems</b><span>FP adder RTL, Zynq + AXI IP, HLS accelerator</span></a>
           <a class="course" href="#course-ece333"><span class="code">ECE333</span><b>Digital Systems Lab</b><span>FPGA drivers: 7-segment, UART, VGA, SPI accelerometer</span></a>
-          <a class="course" href="#course-ece219"><span class="code">ECE219</span><b>Computer Organization</b><span>MIPS, a single-cycle CPU in Verilog, caches</span></a>
+          <a class="course" href="#course-ece219"><span class="code">ECE219</span><b>Computer Organization</b><span>MIPS, a pipelined CPU in Verilog, caches</span></a>
+          <a class="course" href="#course-ece216"><span class="code">ECE216</span><b>Algorithms</b><span>splitting graphs by edge betweenness, in Java and Python</span></a>
           <a class="course" href="#course-ece433"><span class="code">ECE433</span><b>Computer Graphics</b><span>rasterisation, clipping, an OpenGL 3D house</span></a>
           <a class="course" href="#course-ece318"><span class="code">ECE318</span><b>Operating Systems</b><span>kernel modules, scheduling, a deduplicating FUSE filesystem</span></a>
           <a class="course" href="#course-ece321"><span class="code">ECE321</span><b>Concurrent Programming</b><span>semaphores, monitors, a user-level thread runtime</span></a>
@@ -540,17 +655,37 @@
       <div class="shead"><span class="kj">学</span>ece333</div>
       <div class="glass">
         <div class="tag">FPGA · VERILOG · SOLO · 2024 · ECE333 DIGITAL SYSTEMS LAB</div>
-        <h2>FPGA drivers from scratch</h2>
-        <p>Four lab projects on a Xilinx FPGA board, each written in Verilog with its own testbenches and report. They built up from blinking segments to a video output.</p>
-        <div class="chips"><span>Verilog</span><span>Vivado</span><span>testbenches</span><span>VGA</span><span>UART</span><span>SPI</span></div>
+        <h2>FPGA drivers from scratch: 7-segment to VGA video</h2>
+        <p>Four lab projects on a Xilinx FPGA board, each written alone in Verilog with its own testbenches, waveform checks and report. They build up from lighting
+          segments to streaming serial data and generating a video signal, ending with an image, a short video and a moving sprite on a VGA monitor.</p>
+        <div class="chips"><span>Verilog</span><span>Vivado</span><span>testbenches</span><span>FSMs</span><span>BRAM</span><span>VGA</span><span>UART</span><span>SPI</span></div>
+
+        <h3>Seven-segment display</h3>
+        <p>Character and anode decoders that multiplex four digits, static and then moving messages, and a debouncer so that a button press counts once.</p>
+
+        <h3>UART</h3>
+        <p>A transmitter and a receiver, each with its own baud-rate controller (a counter and a rate selector). The receiver oversamples every bit to stay aligned without
+          a shared clock, and detects parity and framing errors. <code>Tx BUSY</code> and <code>Rx VALID</code> handshakes let a new character follow immediately after the previous one;
+          testbenches covered delayed and back-to-back streams, and the design ran on the board.</p>
+
+        <h3>VGA controller</h3>
+        <p>One reusable sync FSM (back porch, display, front porch, pulse) is instantiated twice, for HSYNC and VSYNC, on a 25 MHz pixel clock; its
+          display-enable outputs drive an address generator that reads pixels from BRAM. Converting the VGA timings to clock cycles came out exact:</p>
+        <table>
+          <tr><th>signal</th><th>pulse</th><th>back porch</th><th>display</th><th>front porch</th></tr>
+          <tr><td>HSYNC (cycles)</td><td>96</td><td>48</td><td>640</td><td>16</td></tr>
+          <tr><td>VSYNC (cycles)</td><td>1 600</td><td>23 200</td><td>384 000</td><td>8 000</td></tr>
+        </table>
         <ul>
-          <li><b>Seven-segment display:</b> character and anode decoders, scrolling messages, and a button debouncer</li>
-          <li><b>UART:</b> transmitter and receiver with a baud-rate controller, busy/valid handshakes, and parity and framing error detection, verified with testbenches and on the board</li>
-          <li><b>VGA controller:</b> an HSYNC/VSYNC timing FSM on a 25 MHz pixel clock, an image held in BRAM, a short video played from more than 60 frames stored in BRAM,
-            and a sprite that moves around the screen and bounces off its edges</li>
-          <li><b>ADXL362 accelerometer:</b> an SPI master and a controller that configures the sensor and streams its readings to a PC over the UART</li>
+          <li>a 128 × 96 image held in BRAM and scaled to the screen</li>
+          <li>a short video: more than 60 frames stored in BRAM and played at 4 frames per second</li>
+          <li>a sprite in ROM moved by a movement controller that bounces it off the screen edges</li>
         </ul>
         <figure class="light"><img src="img/ece333/vga-dataflow.png" alt="Dataflow of the VGA controller: pixel clock, horizontal and vertical counters, sync handlers, address generator, pixel unit and BRAM" loading="lazy"><figcaption>Dataflow of the VGA controller, from the original design notes.</figcaption></figure>
+
+        <h3>ADXL362 accelerometer</h3>
+        <p>An SPI master and a controller that configures the ADXL362 sensor, reads its acceleration registers and streams the readings to a PC terminal over the UART from the previous lab.</p>
+
         <div class="collab"><div class="tag">COLLABORATORS</div><p class="note">None: solo work.</p></div>
         <a class="lnk" href="https://github.com/PANAGIVTHS/Vivado-Projects" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece219">next: ECE219 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
@@ -562,16 +697,30 @@
       <div class="shead"><span class="kj">学</span>ece219</div>
       <div class="glass">
         <div class="tag">COMPUTER ARCHITECTURE · TEAM OF 2 · 2023–2024 · ECE219 COMPUTER ORGANIZATION</div>
-        <h2>From MIPS assembly to a CPU in Verilog</h2>
-        <p>The course where processors stopped being black boxes: writing MIPS assembly, comparing it with what a C compiler generates, then building the datapath and
-          control of a CPU in Verilog, and finally measuring how code meets the cache.</p>
-        <div class="chips"><span>Verilog</span><span>MIPS assembly</span><span>C</span><span>Icarus Verilog</span><span>perf</span></div>
+        <h2>From MIPS assembly to a pipelined CPU in Verilog</h2>
+        <p>The course where processors stopped being black boxes. It started with MIPS assembly, went down to building a MIPS processor in Verilog, first single-cycle and
+          then pipelined with forwarding and stalls, and finished on the memory side with caches, virtual memory and code tuned for the cache.</p>
+        <div class="chips"><span>Verilog</span><span>MIPS</span><span>pipelining</span><span>hazards</span><span>C</span><span>caches</span><span>Icarus Verilog</span></div>
+
+        <h3>Assembly and C</h3>
+        <p>MIPS assembly programs, then C programs compared line by line with the assembly GCC generates for them.</p>
+
+        <h3>Building the processor</h3>
         <ul>
-          <li>MIPS assembly programs, and C programs compared against their generated assembly</li>
-          <li>an ALU and register file, then a single-cycle CPU datapath and control unit with testbenches and program memories</li>
-          <li>an extended CPU with more instructions, and variants that clock the register file on different edges</li>
-          <li>a K-means image clustering program optimised for the cache, and loop experiments compared at <code>-O0</code> and <code>-O3</code></li>
+          <li><b>ALU and register file</b> in Verilog, with a testbench: the library the CPU is built from</li>
+          <li><b>single-cycle MIPS:</b> datapath and control unit for R-type instructions (<code>add</code>, <code>sub</code>, <code>and</code>, <code>or</code>, <code>slt</code>), then loads, stores and immediates</li>
+          <li><b>pipelined MIPS:</b> a five-stage pipeline extended with a forwarding unit for bypassing and a hazard unit that stalls the pipeline when a value can't be forwarded in time</li>
+          <li><b>branches and jumps:</b> <code>j</code>, <code>beq</code> and <code>bne</code> added to the pipeline, with the forwarding, stalls and flushes they need, in two variants that write the register file on opposite clock edges</li>
         </ul>
+        <p>Every version runs MIPS programs loaded from hex files, with testbenches that check the results.</p>
+
+        <h3>Memory</h3>
+        <ul>
+          <li>cache and virtual-memory exercises: tracing hits and misses, and updating a page table and a fully associative TLB</li>
+          <li>a K-means image-clustering program rewritten for better cache behaviour and measured against the original</li>
+          <li>loop experiments with <code>perf</code>, comparing the generated assembly at <code>-O0</code> and <code>-O3</code></li>
+        </ul>
+
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -579,29 +728,86 @@
               <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE219-Computer-Organization" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece433">next: ECE433 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE219-Computer-Organization" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece216">next: ECE216 →</a><a class="lnk" href="#coursework">← back to coursework</a>
       </div>
     </section>
 
-    <!-- ============ course page: ECE433 (shown at #course-ece433) ============ -->
-    <section id="course-ece433" class="projectPage" hidden>
+    <!-- ============ course page: ECE216 (shown at #course-ece216) ============ -->
+    <section id="course-ece216" class="projectPage" hidden>
       <a class="back" href="#coursework">← all coursework</a>
-      <div class="shead"><span class="kj">学</span>ece433</div>
+      <div class="shead"><span class="kj">学</span>ece216</div>
+      <div class="glass">
+        <div class="tag">ALGORITHMS · TEAM OF 2 · 2024 · ECE216 ALGORITHMS</div>
+        <h2>Taking a network apart, edge by edge</h2>
+        <p>The course project splits a graph into communities by removing its busiest edge again and again: find the edge that the most shortest paths run through, delete it, and repeat until the graph falls in two.
+          Then do the same to each half, down to single vertices.</p>
+        <div class="chips"><span>Java</span><span>Python</span><span>igraph</span><span>JGraphT</span><span>C</span><span>LaTeX</span></div>
+
+        <h3>Three implementations</h3>
+        <ul>
+          <li><b>Java, by hand:</b> our own graph, with shortest paths and a count of how often each edge is used</li>
+          <li><b>Java with JGraphT:</b> the same algorithm on a library graph</li>
+          <li><b>Python with igraph:</b> edge betweenness from the library, with a log of every removal that feeds the plots</li>
+        </ul>
+
+        <h3>Why it gets slow</h3>
+        <p>Every removal changes the shortest paths, so the betweenness of all edges is computed again each time. On a graph of 34 vertices that takes milliseconds. On 4,941 vertices it took about 100 seconds, and on 6,927 vertices well over an hour.</p>
+        <figure class="light"><img src="img/ece216/runtime.png" alt="Running time against the number of vertices, on a logarithmic scale" loading="lazy"><figcaption>Running time on the three test graphs; the time axis is logarithmic.</figcaption></figure>
+
+        <h3>Problem set</h3>
+        <p>Written solutions in LaTeX, with C programs for some of them: binary search over sorted columns, finding a peak by divide and conquer, and a hash set of our own to look for three numbers whose squares add up to the square of a fourth.</p>
+
+        <div class="collab">
+          <div class="tag">COLLABORATORS</div>
+          <div class="people">
+            <div class="person"><b>Jason Nikas</b>
+              <a href="https://github.com/ACrispyCookie" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jason-nikas-b64163255" target="_blank" rel="noopener">LinkedIn</a></div>
+          </div>
+        </div>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE216-Algorithms" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece333">next: ECE333 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+      </div>
+    </section>
+
+    <!-- ============ project page: 3D house (shown at #course-ece433) ============ -->
+    <section id="course-ece433" class="projectPage" hidden>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">家</span>3d house</div>
       <div class="glass">
         <div class="tag">GRAPHICS · C++ / OPENGL · TEAM OF 3 · 2025–2026 · ECE433 COMPUTER GRAPHICS</div>
-        <h2>Rasterisation to a 3D house</h2>
-        <p>The classic graphics pipeline built up by hand, ending in an explorable OpenGL scene that grew into a small rendering framework.</p>
-        <div class="chips"><span>C++</span><span>OpenGL / GLUT</span><span>rasterisation</span><span>lighting</span><span>NURBS</span></div>
-        <ul>
-          <li><b>Rasterisation:</b> Bresenham-style lines, Xiaolin Wu antialiasing, circles and filled circles with interactive drawing tools</li>
-          <li><b>Polygons:</b> scanline filling with colour interpolation, and Sutherland-Hodgman clipping</li>
-          <li><b>3D house:</b> a hierarchical object system, display lists for static geometry, depth-sorted transparency for glass, a day/night cycle with a moving sun
-            and moon, several dynamic lights and a flashlight, textures, OBJ models, NURBS terrain, and assets that reload without recompiling</li>
-        </ul>
+        <h2>Visiting a 3D house: a small rendering framework</h2>
+        <p>The assignment asked for a 3D house with transformations, hidden-surface removal, lighting, textures and a moving camera. Ours grew into a small rendering
+          framework in C++ and OpenGL: a furnished, explorable house and garden with a day/night cycle, dynamic lights, glass, imported models and NURBS terrain,
+          plus a second program that shows the scene from fixed orthographic and perspective views.</p>
+        <div class="chips"><span>C++</span><span>OpenGL</span><span>GLUT / GLU</span><span>lighting</span><span>texturing</span><span>NURBS</span><span>OBJ</span></div>
         <div class="pair">
           <figure><img src="img/ece433/house-day.jpg" alt="The house by day" loading="lazy"></figure>
-          <figure><img src="img/ece433/house-night.jpg" alt="The house at night" loading="lazy"></figure>
+          <figure><img src="img/ece433/house-night.jpg" alt="The house at night, lit by its lamps" loading="lazy"></figure>
         </div>
+
+        <h3>The framework</h3>
+        <ul>
+          <li><b>Hierarchical objects:</b> an <code>Object</code> base class with parent/child composition and recursive transforms, so a room is built from furniture and the house from rooms</li>
+          <li><b>Display lists:</b> static geometry is compiled once into OpenGL display lists instead of being re-issued every frame</li>
+          <li><b>Transparency:</b> transparent objects are tracked separately and sorted by distance from the camera before drawing, for windows and masked textures</li>
+          <li><b>Managers</b> for game state, windowing, input, lights, materials, textures and assets, so the scene code stays small</li>
+          <li><b>Hot-reloadable assets:</b> furniture and objects are described in text files read by a custom loader, so placement changes without recompiling</li>
+          <li><b>OBJ models</b> (the detailed car in the garage) and <b>NURBS</b> surfaces for the mountains on the horizon and curved objects like the garden hose</li>
+        </ul>
+
+        <h3>Light and camera</h3>
+        <p>Global ambient light, several local lights, lanterns and a portal that glow, and a flashlight that follows the camera. A sun and a moon orbit the scene while
+          the sky and light colour change with the time of day. The first-person camera supports WASD and mouse-look, an optional flight mode and frame-rate-independent movement.</p>
+        <div class="pair">
+          <figure><img src="img/ece433/viewports.jpg" alt="Four viewports: floor plan, roof, exterior and interior" loading="lazy"></figure>
+          <figure><img src="img/ece433/car-day.jpg" alt="An imported car model in the garage" loading="lazy"></figure>
+        </div>
+
+        <h3>Earlier in the course</h3>
+        <ul>
+          <li><b>Rasterisation:</b> Bresenham-style lines, Xiaolin Wu antialiasing, circles and filled circles, with interactive drawing tools</li>
+          <li><b>Polygons:</b> scanline filling with colour interpolation, Sutherland-Hodgman clipping, and 2D/3D transformations in homogeneous coordinates</li>
+        </ul>
+
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -611,26 +817,66 @@
               <a href="https://github.com/AnastasisK126" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece318">next: ECE318 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE433-Computer-Graphics/blob/main/docs/reports/homework-3-3d-house-report.pdf" target="_blank" rel="noopener">report (pdf) →</a><a class="lnk next" href="#course-ece321">next: user-level threads →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
-    <!-- ============ course page: ECE318 (shown at #course-ece318) ============ -->
+    <!-- ============ project page: deduplicating filesystem (shown at #course-ece318) ============ -->
     <section id="course-ece318" class="projectPage" hidden>
-      <a class="back" href="#coursework">← all coursework</a>
-      <div class="shead"><span class="kj">学</span>ece318</div>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">蔵</span>deduplicating filesystem</div>
       <div class="glass">
         <div class="tag">SYSTEMS · C · TEAM OF 3 · 2025 · ECE318 OPERATING SYSTEMS</div>
-        <h2>Kernel modules to a deduplicating filesystem</h2>
-        <p>Three projects that went from small changes inside the Linux kernel to a complete filesystem in user space.</p>
-        <div class="chips"><span>C</span><span>Linux kernel</span><span>FUSE</span><span>SHA-1</span><span>Python tests</span></div>
+        <h2>A deduplicating filesystem in FUSE</h2>
+        <p>A persistent filesystem that stores every distinct 4 KB block exactly once, however many files contain it. The assignment allowed a simplified design;
+          ours keeps full filesystem semantics: nested directories, reads and writes of any size and offset, truncation, deletion that reclaims space, a free-space
+          allocator with defragmentation, and metadata that survives unmounting. It is built on FUSE, starting from the Big Brother File System skeleton, so it mounts like any other filesystem.</p>
+        <div class="chips"><span>C</span><span>FUSE</span><span>SHA-1</span><span>hash maps</span><span>Linux VFS</span><span>Python unittest</span></div>
+        <div class="stats">
+          <div><b>4 KB</b><span>blocks, each stored once</span></div>
+          <div><b>16 TB</b><span>addressable unique data (2³² blocks)</span></div>
+          <div><b>273 B</b><span>of metadata per file or directory</span></div>
+          <div><b>10%</b><span>fragmentation limit before defragmenting</span></div>
+        </div>
+        <figure><img src="img/ece318/dedup-architecture.svg" alt="FUSE operations map onto node metadata and a shared, reference-counted block repository" loading="lazy"></figure>
+
+        <h3>Writing: find the duplicates</h3>
+        <p>Every block written is hashed with SHA-1. A hash map from hash to repository offset tells whether the block already exists. A new block is written once into
+          the shared block repository; a known one just gains a reference. With 4 KB blocks and 4-byte offsets the repository can hold 2³² unique blocks, 16 TB.
+          (Hash collisions are possible in principle; we chose to ignore them, as most deduplicating systems built on strong hashes do.)</p>
+
+        <h3>Reading: rebuild the file</h3>
+        <p>A file on disk is a small virtual file: the ordered list of its block hashes plus the size of its last block, the only one allowed to be shorter than 4 KB.
+          Reading walks the list and copies from the repository, so reads of any length and offset work. Internal fragmentation is at most 4095 bytes per file, about 2 KB on average.</p>
+
+        <h3>Deleting: reference counts and a free list</h3>
+        <p>A block can only be freed when no file uses it, so every entry in the hash map carries a reference count. Freed slots go on a sorted, doubly linked,
+          circular free list with a sentinel, and new blocks fill the lowest free slot first.</p>
+        <figure class="light narrow"><img src="img/ece318/free-blocks-list.png" alt="The block repository with holes and the circular list of free offsets" loading="lazy"><figcaption>The block repository and the circular free-slot list.</figcaption></figure>
+        <p>Deletions still leave holes, and in the worst case a disk full of holes has no room for new metadata. So the filesystem defragments by moving the last
+          blocks into the first free slots. We trigger a <em>partial</em> defragmentation whenever external fragmentation passes 10%, just enough to get back under it.
+          That has the classic thermostat problem (near the limit the system keeps oscillating around it), a trade-off we document rather than hide.</p>
+
+        <h3>Directories: a tree of hash maps</h3>
+        <p>Each directory holds a hash map of its entries: node id, type, name and, for a subdirectory, a pointer to its own map. The tree is stored on disk, rebuilt in
+          memory at mount for fast lookups, and written back at unmount. Each node costs 273 bytes, so the Linux 6.8 source tree (88 982 nodes) would need about 23 MB of metadata.</p>
+        <figure class="light"><img src="img/ece318/node-hierarchy.png" alt="In-memory directory hierarchy built from per-directory hash maps" loading="lazy"><figcaption>The in-memory node hierarchy built at mount time.</figcaption></figure>
+
+        <h3>Testing it</h3>
         <ul>
-          <li><b>Kernel interfaces:</b> a sysfs module, a new system call, and changes to the Kyber I/O scheduler module</li>
-          <li><b>CPU scheduling:</b> a scheduler simulator comparing Shortest Job First with a goodness score that also counts time waiting in the ready queue</li>
-          <li><b>Deduplicating FUSE filesystem:</b> files are split into 4 KB blocks keyed by their SHA-1 hash, each distinct block is stored once with a reference count,
-            freed slots go on a circular free list with partial defragmentation, and the metadata survives remounts. As a stress test, a Minecraft server ran on top of it.</li>
+          <li>Python <code>unittest</code> suites for the block layer: one block, many blocks, sizes that aren't multiples of 4 KB, overwrites, deduplication, truncation and defragmentation</li>
+          <li>a second suite for the directory tree: nested files and directories, removal and rename</li>
+          <li>as a final stress test we ran a Minecraft server on top of the filesystem; it held up until multithreaded world generation became the bottleneck</li>
         </ul>
-        <figure><img src="img/ece318/dedup-architecture.svg" alt="Deduplicating filesystem: FUSE layer, metadata, shared block repository with reference counts" loading="lazy"></figure>
+
+        <h3>The rest of the course</h3>
+        <figure><img src="img/ece318/project-map.svg" alt="ECE318 projects: kernel interfaces, CPU scheduling, deduplicating filesystem" loading="lazy"></figure>
+        <p><span class="em">Kernel interfaces.</span> A sysfs kernel module, a new <code>find_roots</code> system call, and changes to the Kyber I/O scheduler module.</p>
+        <p><span class="em">CPU scheduling.</span> A scheduler simulator comparing Shortest Job First with a wait-aware variant: plain SJF starves long jobs while short
+          interactive ones keep arriving, so the modified policy scores processes by expected burst <em>and</em> time already spent waiting in the ready queue.
+          It was evaluated on mixed and single-class workloads with Gantt charts and goodness traces.</p>
+        <figure><img src="img/ece318/scheduler-comparison.svg" alt="Classic SJF compared with the wait-aware goodness scheduler" loading="lazy"></figure>
+
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -640,26 +886,55 @@
               <a href="https://github.com/TsiantosD" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tsiantosd/" target="_blank" rel="noopener">LinkedIn</a></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece321">next: ECE321 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE318-Operating-Systems/blob/main/docs/reports/project-3-deduplicating-fuse-filesystem.pdf" target="_blank" rel="noopener">report (pdf, Greek) →</a><a class="lnk next" href="#project-cv32e40p">next: CV32E40P →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
-    <!-- ============ course page: ECE321 (shown at #course-ece321) ============ -->
+    <!-- ============ project page: user-level threads (shown at #course-ece321) ============ -->
     <section id="course-ece321" class="projectPage" hidden>
-      <a class="back" href="#coursework">← all coursework</a>
-      <div class="shead"><span class="kj">学</span>ece321</div>
+      <a class="back" href="#projects">← all work</a>
+      <div class="shead"><span class="kj">糸</span>user-level threads</div>
       <div class="glass">
         <div class="tag">SYSTEMS · C · TEAM OF 3 · 2024–2025 · ECE321 CONCURRENT PROGRAMMING</div>
-        <h2>Synchronisation, down to a thread runtime</h2>
-        <p>Concurrency problems solved with pthreads, then with our own semaphores and monitors, and finally on a user-level thread runtime we wrote ourselves.</p>
-        <div class="chips"><span>C</span><span>pthreads</span><span>ucontext</span><span>signals</span><span>semaphores</span></div>
+        <h2>A user-level thread runtime, from scratch</h2>
+        <p>A concurrency course that went down a layer every project: first pthreads, then our own semaphores, then monitors, and finally our own threads.
+          The last project replaces the operating system's threads with a runtime we wrote: coroutines on <code>ucontext</code>, a preemptive round-robin scheduler
+          driven by a timer signal, sleeping, joining, semaphores and deadlock detection. Every program from the earlier projects was then ported to run on it.</p>
+        <div class="chips"><span>C</span><span>ucontext</span><span>POSIX signals</span><span>setitimer</span><span>pthreads</span><span>System V semaphores</span></div>
+        <figure><img src="img/ece321/user-level-runtime.svg" alt="Runtime layers: ported workloads, the mythreads API, the scheduler, coroutines" loading="lazy"></figure>
+
+        <h3>Coroutines first</h3>
+        <p>A small coroutine library wraps <code>getcontext</code>, <code>makecontext</code> and <code>swapcontext</code>: create a coroutine with its own stack, switch
+          to it, destroy it. To test it, the FIFO pipe from the first project lost its busy waiting: the writer switches to the reader when the buffer is full, and back when it is empty.</p>
+
+        <h3>Then threads: the scheduler</h3>
+        <p>Each thread is a coroutine plus a state: <em>ready</em>, <em>sleeping</em>, <em>blocked</em> or <em>terminated</em>. A timer signal preempts the running thread
+          when its slice ends, and the scheduler picks the next ready thread in round-robin order. Sleeping threads carry a wake-up timestamp; when every thread
+          is asleep the runtime sleeps for exactly as long as the next one needs. When no thread can ever run again, the scheduler reports a deadlock instead of hanging.</p>
+        <div class="pair">
+          <figure class="light"><img src="img/ece321/scheduler-one-thread.png" alt="Scheduler decisions when only one thread exists" loading="lazy"><figcaption>One thread left: return, sleep, or report a deadlock.</figcaption></figure>
+          <figure class="light"><img src="img/ece321/scheduler-many-threads.png" alt="Scheduler decisions with several threads" loading="lazy"><figcaption>Several threads: switch to a ready one, or sleep until the earliest wakes.</figcaption></figure>
+        </div>
+
+        <h3>Decisions that mattered</h3>
+        <p><span class="em">Race conditions without a kernel.</span> The only source of races is the timer interrupting the runtime itself, for example in the middle
+          of the scheduler. So every runtime operation runs with the alarm paused and then resumes it with the thread's remaining time, much like an atomic section in an OS.
+          The alarm is disabled before swapping contexts, and the thread being switched to re-arms it.</p>
+        <p><span class="em">Arrays let a thread jump the queue.</span> The first version kept threads in an array and filled a removed thread's slot with the last one.
+          That reorders the round-robin, and a malicious program could exploit it: spawn a short thread that exits just before its slice ends and keeps landing in a better
+          position. We switched to a linked list, so removing a thread never changes anyone else's turn.</p>
+        <p><span class="em">Choosing the time slice.</span> Running time grows linearly with the slice, so smaller is better, until it isn't. Below a few microseconds even
+          the quickest system calls cannot finish within a slice, threads stop making progress, and a 1 µs slice was as slow as a 40 ms one (about 70 s).</p>
+        <figure class="light"><img src="img/ece321/time-slice.png" alt="Execution time of the FIFO workload against the time slice" loading="lazy"><figcaption>Execution time of the pipe workload against the time slice.</figcaption></figure>
+
+        <h3>The road there</h3>
         <ul>
-          <li>a bounded FIFO pipe library, a master/worker primality tester and a parallel external mergesort</li>
-          <li>binary semaphores, and classic coordination problems (a narrow bridge, a train and its passengers, readers/writers) with semaphores and monitors</li>
-          <li>coroutines over <code>getcontext</code>/<code>swapcontext</code>, then a user-level thread runtime with round-robin scheduling, timer-signal preemption,
-            <code>yield</code>, <code>sleep</code>, <code>join</code> and its own semaphores, with the earlier programs ported to run on it</li>
+          <li><b>pthreads:</b> a bounded FIFO pipe, a master/worker primality tester and a parallel external mergesort</li>
+          <li><b>semaphores:</b> our own binary semaphores over System V, used for the primality tester, a narrow one-lane bridge (direction, capacity and no starvation) and a train ride with fixed capacity</li>
+          <li><b>monitors:</b> the same problems solved again with monitors, an analysis of which monitor semantics (signal-and-block, signal-and-continue) each solution works under, and a Java version of the primality tester</li>
+          <li><b>user-level threads:</b> all of the above, plus readers/writers, running on the runtime above</li>
         </ul>
-        <figure><img src="img/ece321/user-level-runtime.svg" alt="User-level thread runtime: ported workloads, runtime API, scheduler, coroutines" loading="lazy"></figure>
+
         <div class="collab">
           <div class="tag">COLLABORATORS</div>
           <div class="people">
@@ -670,7 +945,7 @@
               <a href="https://github.com/Tvangos" target="_blank" rel="noopener">GitHub</a><span class="ph">LinkedIn: add link</span></div>
           </div>
         </div>
-        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk next" href="#course-ece333">next: ECE333 →</a><a class="lnk" href="#coursework">← back to coursework</a>
+        <a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming" target="_blank" rel="noopener">code →</a><a class="lnk" href="https://github.com/PANAGIVTHS/ECE321-Concurrent-Programming/blob/main/docs/presentations/project-4-user-level-threads.pdf" target="_blank" rel="noopener">slides (pdf) →</a><a class="lnk next" href="#project-agentsync">next: AgentSync →</a><a class="lnk" href="#projects">← back to all work</a>
       </div>
     </section>
 
@@ -722,7 +997,7 @@
       <div class="glass"><div class="cols">
         <div><div class="tag">HARDWARE</div><ul><li>SystemVerilog · Verilog</li><li>RISC-V microarchitecture</li><li>AXI4 / AXI4-Lite</li><li>Vivado · Vitis · Vitis HLS</li><li>Verilator · Icarus</li><li>timing closure on FPGAs</li></ul></div>
         <div><div class="tag">PARALLEL &amp; GPU</div><ul><li>CUDA · multi-GPU</li><li>OpenMP · pthreads</li><li>profiling (perf, Nsight, Advisor)</li><li>memory-hierarchy tuning</li></ul></div>
-        <div><div class="tag">SOFTWARE</div><ul><li>C · C++ · Python</li><li>Linux · kernel modules · FUSE</li><li>OpenGL</li><li>GNU Radio · SDR</li></ul></div>
+        <div><div class="tag">SOFTWARE</div><ul><li>C · C++ · Python · Java</li><li>Linux · kernel modules · FUSE</li><li>OpenGL</li><li>GNU Radio · SDR</li><li>Docker · GitHub Actions</li></ul></div>
       </div></div>
     </section>
 
